@@ -4,6 +4,14 @@ import { useFrame } from '@react-three/fiber';
 import { getFlatMaterial } from './assets.js';
 import { growth } from './growth.js';
 import { scrollStore } from '../scroll/useScrollProgress.js';
+import { useCreatureDrag } from './creatureInteraction.js';
+
+const VILLAGER_HITBOX_MAT = new THREE.MeshBasicMaterial({
+  transparent: true,
+  opacity: 0,
+  depthWrite: false,
+});
+const _localDrop = new THREE.Vector3();
 
 // Glade coordinates kept in sync with Forest.jsx clearing exclusion
 export const VILLAGE_CENTER = [6.2, 0, 7.6];
@@ -343,6 +351,10 @@ function LowPolyVillager({
   const legLRef = useRef(null);
   const legRRef = useRef(null);
 
+  const actClockRef = useRef(0);
+  const strollCenterRef = useRef({ x: position[0], z: position[2] });
+  const walkBackRef = useRef({ active: false, x: position[0], z: position[2] });
+
   const skinMat = useMemo(() => getFlatMaterial('#e8be9e'), []);
   const tunicMat = useMemo(() => getFlatMaterial(tunicColor), [tunicColor]);
   const pantsMat = useMemo(() => getFlatMaterial('#334155'), []);
@@ -351,25 +363,181 @@ function LowPolyVillager({
   const steelMat = useMemo(() => getFlatMaterial('#cbd5e1', { roughness: 0.4, metalness: 0.45 }), []);
   const canMat = useMemo(() => getFlatMaterial('#38bdf8', { roughness: 0.45 }), []);
 
-  useFrame(({ clock }) => {
+  const { bind, stepDrag } = useCreatureDrag({
+    rootRef,
+    liftHeight: 1.75,
+    minHeight: 0.65,
+    maxHeight: 12,
+    maxRadius: 23,
+    auraRadius: 0.72,
+    isAirborne: false,
+    dustScale: 0.95,
+    onDropLanded: (worldPos) => {
+      const root = rootRef.current;
+      let lx = worldPos.x;
+      let lz = worldPos.z;
+      if (root?.parent) {
+        _localDrop.copy(worldPos);
+        root.parent.worldToLocal(_localDrop);
+        lx = _localDrop.x;
+        lz = _localDrop.z;
+      }
+
+      if (activity === 'stroll') {
+        const t = scrollStore.reducedMotion ? phase : actClockRef.current + phase;
+        const ang = t * 0.45;
+        strollCenterRef.current.x = lx - Math.cos(ang) * walkRadius;
+        strollCenterRef.current.z = lz - Math.sin(ang) * (walkRadius * 0.78);
+        walkBackRef.current.active = false;
+      } else {
+        walkBackRef.current.active = true;
+        walkBackRef.current.x = lx;
+        walkBackRef.current.z = lz;
+      }
+    },
+  });
+
+  useFrame(({ clock }, rawDelta) => {
     const root = rootRef.current;
     if (!root) return;
-    const t = scrollStore.reducedMotion ? phase : clock.getElapsedTime() + phase;
+
+    const dt = Math.min(rawDelta, 0.05);
+    const drag = stepDrag(dt);
+    root.scale.set(drag.squashXZ, drag.squashY, drag.squashXZ);
+
+    if (drag.mode === 'grabbed' || drag.mode === 'falling') {
+      const gt = drag.grabTime;
+      const isGrabbed = drag.mode === 'grabbed';
+
+      // Dangling helplessly in the hand of god
+      root.rotation.x = drag.swingX;
+      root.rotation.z = drag.swingZ;
+      if (isGrabbed) {
+        root.rotation.y += Math.sin(gt * 4.4) * dt * 1.7;
+      }
+
+      // Both arms thrown overhead waving wildly in panic & cosmic awe
+      const wave = Math.sin(gt * 18 + phase) * 0.42;
+      if (armLRef.current) {
+        armLRef.current.rotation.x = -2.85 + Math.cos(gt * 14) * 0.22;
+        armLRef.current.rotation.z = 0.42 + wave;
+      }
+      if (armRRef.current) {
+        armRRef.current.rotation.x = -2.85 - Math.cos(gt * 14) * 0.22;
+        armRRef.current.rotation.z = -0.42 - wave;
+      }
+
+      // Frantic mid-air kicking legs
+      const kick = Math.sin(gt * 24 + phase) * 0.85;
+      if (legLRef.current) legLRef.current.rotation.x = kick;
+      if (legRRef.current) legRRef.current.rotation.x = -kick;
+
+      // Head tilted upward looking at the sky, darting left & right
+      if (torsoRef.current) {
+        torsoRef.current.rotation.x = Math.sin(gt * 11) * 0.12;
+      }
+      if (headRef.current) {
+        headRef.current.rotation.x = -0.45;
+        headRef.current.rotation.y = Math.sin(gt * 13 + phase) * 0.62;
+      }
+      return;
+    }
+
+    if (drag.mode === 'recovering') {
+      const rp = drag.recoverProgress;
+      const shake = Math.sin(rp * Math.PI * 5) * (1 - rp);
+      root.rotation.x = drag.swingX;
+      root.rotation.z = shake * 0.2;
+
+      if (legLRef.current) legLRef.current.rotation.x = THREE.MathUtils.lerp(legLRef.current.rotation.x, 0, 0.25);
+      if (legRRef.current) legRRef.current.rotation.x = THREE.MathUtils.lerp(legRRef.current.rotation.x, 0, 0.25);
+      if (armLRef.current) {
+        armLRef.current.rotation.x = THREE.MathUtils.lerp(armLRef.current.rotation.x, -0.35, 0.16);
+        armLRef.current.rotation.z = THREE.MathUtils.lerp(armLRef.current.rotation.z, 0, 0.2);
+      }
+      if (armRRef.current) {
+        armRRef.current.rotation.x = THREE.MathUtils.lerp(armRRef.current.rotation.x, -0.35, 0.16);
+        armRRef.current.rotation.z = THREE.MathUtils.lerp(armRRef.current.rotation.z, 0, 0.2);
+      }
+      if (torsoRef.current) {
+        torsoRef.current.rotation.x = THREE.MathUtils.lerp(torsoRef.current.rotation.x, 0, 0.2);
+      }
+      if (headRef.current) {
+        headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, 0, 0.18);
+        headRef.current.rotation.y = shake * 0.58;
+      }
+      return;
+    }
+
+    // Reset arm Z & head X after drag recovery
+    if (armLRef.current) armLRef.current.rotation.z = THREE.MathUtils.lerp(armLRef.current.rotation.z, 0, 0.2);
+    if (activity !== 'wave' && armRRef.current) {
+      armRRef.current.rotation.z = THREE.MathUtils.lerp(armRRef.current.rotation.z, 0, 0.2);
+    }
+    if (headRef.current) headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, 0, 0.2);
+
+    if (!scrollStore.reducedMotion) {
+      actClockRef.current += dt;
+    }
+    const t = scrollStore.reducedMotion ? phase : actClockRef.current + phase;
+
+    // If dropped away from their post, casually walk back on foot and resume their life!
+    if (walkBackRef.current.active) {
+      let targetX = position[0];
+      let targetZ = position[2];
+      if (activity === 'carry') {
+        const u = 0.5 + 0.5 * Math.sin(t * 0.52);
+        targetX = THREE.MathUtils.lerp(-1.6, 1.5, u);
+        targetZ = THREE.MathUtils.lerp(1.5, -0.9, u);
+      }
+      const dx = targetX - walkBackRef.current.x;
+      const dz = targetZ - walkBackRef.current.z;
+      const dist = Math.hypot(dx, dz);
+
+      if (dist <= 0.16) {
+        walkBackRef.current.active = false;
+      } else {
+        const walkSpeed = 1.65;
+        const step = Math.min(dist, walkSpeed * dt);
+        walkBackRef.current.x += (dx / dist) * step;
+        walkBackRef.current.z += (dz / dist) * step;
+
+        const bob = Math.abs(Math.sin(clock.getElapsedTime() * 8.5 + phase)) * 0.04;
+        root.position.set(walkBackRef.current.x, bob, walkBackRef.current.z);
+        root.rotation.set(0, Math.atan2(dx, dz), 0);
+
+        const swing = Math.sin(clock.getElapsedTime() * 8.5 + phase) * 0.62;
+        if (legLRef.current) legLRef.current.rotation.x = swing;
+        if (legRRef.current) legRRef.current.rotation.x = -swing;
+        if (activity === 'carry') {
+          if (armLRef.current) armLRef.current.rotation.x = -0.95;
+          if (armRRef.current) armRRef.current.rotation.x = -0.95;
+        } else {
+          if (armLRef.current) armLRef.current.rotation.x = -swing * 0.85;
+          if (armRRef.current) armRRef.current.rotation.x = swing * 0.85;
+        }
+        if (torsoRef.current) torsoRef.current.rotation.x = 0.08;
+        if (headRef.current) headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, 0, 0.15);
+        return;
+      }
+    }
 
     if (activity === 'stroll') {
       const ang = t * 0.45;
-      const x = position[0] + Math.cos(ang) * walkRadius;
-      const z = position[2] + Math.sin(ang) * (walkRadius * 0.78);
+      const x = strollCenterRef.current.x + Math.cos(ang) * walkRadius;
+      const z = strollCenterRef.current.z + Math.sin(ang) * (walkRadius * 0.78);
       const dx = -Math.sin(ang) * walkRadius;
       const dz = Math.cos(ang) * (walkRadius * 0.78);
       root.position.set(x, 0, z);
-      root.rotation.y = Math.atan2(dx, dz);
+      root.rotation.set(0, Math.atan2(dx, dz), 0);
 
       const swing = scrollStore.reducedMotion ? 0 : Math.sin(t * 5.2) * 0.55;
       if (legLRef.current) legLRef.current.rotation.x = swing;
       if (legRRef.current) legRRef.current.rotation.x = -swing;
       if (armLRef.current) armLRef.current.rotation.x = -swing * 0.8;
       if (armRRef.current) armRRef.current.rotation.x = swing * 0.8;
+      if (torsoRef.current) torsoRef.current.rotation.x = 0;
+      if (headRef.current) headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, 0, 0.15);
       return;
     }
 
@@ -380,18 +548,22 @@ function LowPolyVillager({
       const x = THREE.MathUtils.lerp(-1.6, 1.5, u);
       const z = THREE.MathUtils.lerp(1.5, -0.9, u);
       root.position.set(x, 0, z);
-      root.rotation.y = Math.atan2(3.1 * dir, -2.4 * dir);
+      root.rotation.set(0, Math.atan2(3.1 * dir, -2.4 * dir), 0);
 
       const swing = scrollStore.reducedMotion ? 0 : Math.sin(t * 5.8) * 0.48;
       if (legLRef.current) legLRef.current.rotation.x = swing;
       if (legRRef.current) legRRef.current.rotation.x = -swing;
       if (armLRef.current) armLRef.current.rotation.x = -0.95;
       if (armRRef.current) armRRef.current.rotation.x = -0.95;
+      if (torsoRef.current) torsoRef.current.rotation.x = 0;
+      if (headRef.current) headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, 0, 0.15);
       return;
     }
 
     root.position.set(position[0], position[1], position[2]);
-    root.rotation.y = rotationY;
+    root.rotation.set(0, rotationY, 0);
+    if (legLRef.current) legLRef.current.rotation.x = 0;
+    if (legRRef.current) legRRef.current.rotation.x = 0;
 
     if (activity === 'chop') {
       const chop = scrollStore.reducedMotion ? -0.4 : Math.sin(t * 4.2);
@@ -405,10 +577,13 @@ function LowPolyVillager({
       if (armRRef.current) armRRef.current.rotation.x = -0.75 - Math.sin(t * 2.1) * 0.28;
       if (armLRef.current) armLRef.current.rotation.x = -0.25;
     } else if (activity === 'chat') {
+      if (torsoRef.current) torsoRef.current.rotation.x = 0;
       if (headRef.current) headRef.current.rotation.y = Math.sin(t * 1.9) * 0.24;
       if (armRRef.current) armRRef.current.rotation.x = -0.55 + Math.sin(t * 3.6) * 0.35;
       if (armLRef.current) armLRef.current.rotation.x = -0.25 + Math.cos(t * 2.8) * 0.22;
     } else if (activity === 'wave') {
+      if (torsoRef.current) torsoRef.current.rotation.x = 0;
+      if (armLRef.current) armLRef.current.rotation.x = 0;
       if (armRRef.current) {
         armRRef.current.rotation.x = -2.45;
         armRRef.current.rotation.z = -0.35 + Math.sin(t * 6.5) * 0.28;
@@ -418,7 +593,11 @@ function LowPolyVillager({
   });
 
   return (
-    <group ref={rootRef} position={position} rotation={[0, rotationY, 0]}>
+    <group ref={rootRef} position={position} rotation={[0, rotationY, 0]} {...bind}>
+      {/* Generous invisible hitbox for effortless mouse grabbing */}
+      <mesh position={[0, 0.72, 0]} material={VILLAGER_HITBOX_MAT}>
+        <sphereGeometry args={[0.64, 7, 7]} />
+      </mesh>
       {/* Legs */}
       <group ref={legLRef} position={[-0.09, 0.44, 0]}>
         <mesh position={[0, -0.22, 0]} material={pantsMat}>

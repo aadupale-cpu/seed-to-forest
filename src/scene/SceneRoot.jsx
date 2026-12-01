@@ -18,6 +18,7 @@ import { GroundAndDawn } from './GroundAndDawn.jsx';
 import { HeroPlant } from './HeroPlant.jsx';
 import { Patch } from './Patch.jsx';
 import { MeadowButterflies } from './Animals.jsx';
+import { DustSprites } from './DustSprites.jsx';
 
 const LazyForest = lazy(() => import('./Forest.jsx'));
 
@@ -119,6 +120,7 @@ export function SceneRoot({ manifest, plantsLayout, onSceneReady }) {
           <HeroPlant />
           <Patch layout={plantsLayout} lowPerf={lowPerf} />
           <MeadowButterflies />
+          <DustSprites />
         </Suspense>
 
         {mountForest && (

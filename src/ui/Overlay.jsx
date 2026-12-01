@@ -7,21 +7,20 @@ import {
 import { clamp, smootherstep, stageOpacity } from '../scene/growth.js';
 
 const STAGE_LABELS = [
-  '01 Soil',
-  '02 Seed',
-  '03 Seedling',
-  '04 Plant',
-  '05 More Plants',
-  '06 Forest',
+  '01 Seed',
+  '02 Seedling',
+  '03 Meadow',
+  '04 Forest',
+  '05 Together',
 ];
 
 const CONTACT = {
   name: 'Alpha Joseph Dupale',
   role: 'Agricultural Systems · AI Workflows & Farm Data Systems',
   location: 'District 2, Ho Chi Minh City (Saigon), Vietnam',
-  email: 'aadupale@up.edu.ph',
+  email: 'aclizt09@gmail.com',
   mailto:
-    'mailto:aadupale@up.edu.ph?subject=Opportunity%20for%20Alpha%20Joseph%20Dupale',
+    'mailto:aclizt09@gmail.com?subject=Opportunity%20for%20Alpha%20Joseph%20Dupale',
   github: 'https://github.com/aadupale-cpu',
   linkedin: 'https://linkedin.com/in/ajd000',
   portfolio: 'https://aadupale-cpu.github.io/ajad.portfolie.26/',
@@ -105,7 +104,6 @@ export function Overlay({ stages }) {
           const yShift = store.reducedMotion ? 0 : (1 - op) * 14;
           el.style.opacity = String(op);
           el.style.transform = `translate3d(0, ${yShift.toFixed(2)}px, 0)`;
-          el.style.pointerEvents = op > 0.5 ? 'auto' : 'none';
         }
       }
 
@@ -230,8 +228,8 @@ export function Overlay({ stages }) {
       {/* Centered stage headlines */}
       <main id="journey-copy" className="stage-headlines">
         <p className="sr-only">
-          Interactive 3D scroll journey moving through six stages: Soil, Seed,
-          Seedling, Plant, More Plants, and Forest.
+          Interactive 3D scroll journey moving through five stages: Seed,
+          Seedling, Meadow, Forest, and Together.
         </p>
 
         {stages.map((st, idx) => (

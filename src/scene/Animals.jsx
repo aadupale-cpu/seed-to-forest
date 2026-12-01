@@ -4,9 +4,17 @@ import { useFrame } from '@react-three/fiber';
 import { getFlatMaterial } from './assets.js';
 import { growth, smootherstep } from './growth.js';
 import { scrollStore } from '../scroll/useScrollProgress.js';
+import { useCreatureDrag } from './creatureInteraction.js';
+
+const HITBOX_MAT = new THREE.MeshBasicMaterial({
+  transparent: true,
+  opacity: 0,
+  depthWrite: false,
+});
+const _tmpTarget = new THREE.Vector3();
 
 /**
- * Meadow Butterflies (Stages 4-6): fluttering faceted wings hovering near the hero plant & patch.
+ * Meadow Butterflies (Stages 3-5): fluttering faceted wings hovering near the hero plant & patch.
  */
 const BUTTERFLY_CONFIGS = [
   { cx: 0.35, cz: 0.25, rx: 0.55, rz: 0.45, y: 0.72, speed: 0.9, phase: 0.0, color: '#facc15' },
@@ -20,6 +28,8 @@ function Butterfly({ cfg }) {
   const rootRef = useRef(null);
   const leftWingRef = useRef(null);
   const rightWingRef = useRef(null);
+  const flightTimeRef = useRef(0);
+  const centerRef = useRef({ cx: cfg.cx, cz: cfg.cz, y: cfg.y });
 
   const wingMat = useMemo(
     () => getFlatMaterial(cfg.color, { roughness: 0.45, side: THREE.DoubleSide }),
@@ -27,7 +37,24 @@ function Butterfly({ cfg }) {
   );
   const bodyMat = useMemo(() => getFlatMaterial('#231d19'), []);
 
-  useFrame(({ clock }) => {
+  const { bind, stepDrag } = useCreatureDrag({
+    rootRef,
+    liftHeight: 0.25,
+    minHeight: 0.35,
+    maxHeight: 8.5,
+    maxRadius: 18,
+    auraRadius: 0.28,
+    isAirborne: true,
+    dustScale: 0.48,
+    onDropLanded: (worldPos) => {
+      const t = flightTimeRef.current * cfg.speed + cfg.phase;
+      centerRef.current.cx = worldPos.x - Math.sin(t) * cfg.rx;
+      centerRef.current.cz = worldPos.z - Math.sin(t * 2) * 0.5 * cfg.rz;
+      centerRef.current.y = Math.max(0.42, worldPos.y - Math.sin(t * 2.7) * 0.16);
+    },
+  });
+
+  useFrame(({ clock }, rawDelta) => {
     const root = rootRef.current;
     if (!root) return;
     const p = scrollStore.current;
@@ -37,25 +64,65 @@ function Butterfly({ cfg }) {
       return;
     }
     root.visible = true;
-    root.scale.setScalar(vis);
 
-    const t = clock.getElapsedTime() * cfg.speed + cfg.phase;
-    const x = cfg.cx + Math.sin(t) * cfg.rx;
-    const z = cfg.cz + Math.sin(t * 2) * 0.5 * cfg.rz;
-    const y = cfg.y + Math.sin(t * 2.7) * 0.16;
+    const dt = Math.min(rawDelta, 0.05);
+    const drag = stepDrag(dt);
+    const elapsed = clock.getElapsedTime();
+
+    root.scale.set(vis * drag.squashXZ, vis * drag.squashY, vis * drag.squashXZ);
+
+    if (drag.mode === 'grabbed') {
+      const gt = drag.grabTime;
+      // Frantic hyper-flutter & dizzy little corkscrew wiggle
+      root.rotation.set(
+        drag.swingX + Math.sin(gt * 15) * 0.38,
+        root.rotation.y + dt * 3.4,
+        drag.swingZ + Math.cos(gt * 17) * 0.44
+      );
+      const panicFlap = Math.sin(elapsed * 48 + cfg.phase * 3) * 1.18;
+      if (leftWingRef.current) leftWingRef.current.rotation.z = panicFlap;
+      if (rightWingRef.current) rightWingRef.current.rotation.z = -panicFlap;
+      return;
+    }
+
+    flightTimeRef.current += dt;
+    const t = flightTimeRef.current * cfg.speed + cfg.phase;
+    const c = centerRef.current;
+    const x = c.cx + Math.sin(t) * cfg.rx;
+    const z = c.cz + Math.sin(t * 2) * 0.5 * cfg.rz;
+    const y = c.y + Math.sin(t * 2.7) * 0.16;
 
     const dx = Math.cos(t) * cfg.rx;
     const dz = Math.cos(t * 2) * cfg.rz;
-    root.position.set(x, y, z);
-    root.rotation.y = Math.atan2(dx, dz);
 
-    const flap = Math.sin(clock.getElapsedTime() * 17 + cfg.phase * 3) * 0.95;
+    if (drag.mode === 'recovering') {
+      const rp = drag.recoverProgress;
+      root.position.lerp(_tmpTarget.set(x, y, z), 1 - Math.exp(-8 * dt));
+      root.rotation.set(
+        drag.swingX,
+        Math.atan2(dx, dz),
+        Math.sin(rp * Math.PI * 4) * (1 - rp) * 0.45
+      );
+      const fastFlap = Math.sin(elapsed * (32 - rp * 15) + cfg.phase * 3) * 1.05;
+      if (leftWingRef.current) leftWingRef.current.rotation.z = fastFlap;
+      if (rightWingRef.current) rightWingRef.current.rotation.z = -fastFlap;
+      return;
+    }
+
+    root.position.set(x, y, z);
+    root.rotation.set(0, Math.atan2(dx, dz), 0);
+
+    const flap = Math.sin(elapsed * 17 + cfg.phase * 3) * 0.95;
     if (leftWingRef.current) leftWingRef.current.rotation.z = flap;
     if (rightWingRef.current) rightWingRef.current.rotation.z = -flap;
   });
 
   return (
-    <group ref={rootRef} visible={false}>
+    <group ref={rootRef} visible={false} {...bind}>
+      {/* Generous invisible hitbox so fluttering butterflies are easy to grab */}
+      <mesh material={HITBOX_MAT}>
+        <sphereGeometry args={[0.17, 6, 6]} />
+      </mesh>
       <mesh material={bodyMat} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.006, 0.004, 0.055, 5]} />
       </mesh>
@@ -100,12 +167,39 @@ function LowPolyDeer({ cx, cz, rx, rz, speed, phase, scale = 1, hasAntlers = fal
   const legBL = useRef(null);
   const legBR = useRef(null);
 
+  const walkClockRef = useRef(0);
+  const centerRef = useRef({ cx, cz });
+
   const coatMat = useMemo(() => getFlatMaterial(hasAntlers ? '#a66b3c' : '#be814c'), [hasAntlers]);
   const bellyMat = useMemo(() => getFlatMaterial('#e9d9be'), []);
   const darkMat = useMemo(() => getFlatMaterial('#3c2618'), []);
   const antlerMat = useMemo(() => getFlatMaterial('#d8c7a3'), []);
 
-  useFrame(({ clock }) => {
+  const getDeerAngle = (tVal) => {
+    const cycle = tVal % 12;
+    const grazing = !scrollStore.reducedMotion && cycle > 8.2 && cycle < 11.2;
+    const walkPhase = grazing ? 8.2 : cycle > 11.2 ? cycle - 3.0 : cycle;
+    return { angle: walkPhase * 0.42 + phase, grazing };
+  };
+
+  const { bind, stepDrag } = useCreatureDrag({
+    rootRef,
+    liftHeight: 1.85,
+    minHeight: 0.7,
+    maxHeight: 12.5,
+    maxRadius: 23,
+    auraRadius: 0.92 * scale,
+    isAirborne: false,
+    dustScale: 1.15 * scale,
+    onDropLanded: (worldPos) => {
+      const tVal = scrollStore.reducedMotion ? phase : walkClockRef.current * speed + phase;
+      const { angle } = getDeerAngle(tVal);
+      centerRef.current.cx = worldPos.x - Math.cos(angle) * rx;
+      centerRef.current.cz = worldPos.z - Math.sin(angle) * rz;
+    },
+  });
+
+  useFrame(({ clock }, rawDelta) => {
     const root = rootRef.current;
     if (!root) return;
 
@@ -116,22 +210,73 @@ function LowPolyDeer({ cx, cz, rx, rz, speed, phase, scale = 1, hasAntlers = fal
       return;
     }
     root.visible = true;
-    root.scale.setScalar(scale * g);
 
-    const t = scrollStore.reducedMotion ? phase : clock.getElapsedTime() * speed + phase;
-    // Smooth walking cycle with periodic gentle grazing pauses
-    const cycle = t % 12;
-    const grazing = !scrollStore.reducedMotion && cycle > 8.2 && cycle < 11.2;
-    const walkPhase = grazing ? 8.2 : cycle > 11.2 ? cycle - 3.0 : cycle;
-    const angle = walkPhase * 0.42 + phase;
+    const dt = Math.min(rawDelta, 0.05);
+    const drag = stepDrag(dt);
+    const baseS = scale * g;
+    root.scale.set(baseS * drag.squashXZ, baseS * drag.squashY, baseS * drag.squashXZ);
 
-    const x = cx + Math.cos(angle) * rx;
-    const z = cz + Math.sin(angle) * rz;
+    if (drag.mode === 'grabbed' || drag.mode === 'falling') {
+      const gt = drag.grabTime;
+      const isGrabbed = drag.mode === 'grabbed';
+
+      // Dangle like picked up by the scruff of the neck by the hand of god
+      root.rotation.x = drag.swingX + (isGrabbed ? 0.14 : 0.24);
+      root.rotation.z = drag.swingZ;
+      if (isGrabbed) {
+        root.rotation.y += Math.sin(gt * 3.8) * dt * 1.15;
+      }
+
+      // Frantic mid-air paddling legs
+      const kickFront = Math.sin(gt * 22 + phase) * 0.88;
+      const kickBack = Math.sin(gt * 22 + phase + 1.2) * 0.82;
+      if (legFL.current) legFL.current.rotation.x = kickFront;
+      if (legFR.current) legFR.current.rotation.x = -kickFront;
+      if (legBL.current) legBL.current.rotation.x = -kickBack;
+      if (legBR.current) legBR.current.rotation.x = kickBack;
+
+      // Craning neck up toward the heavens in wide-eyed awe & confusion
+      if (neckRef.current) {
+        const targetPitch = isGrabbed ? -0.78 + Math.sin(gt * 10) * 0.18 : -0.42;
+        const targetYaw = isGrabbed ? Math.sin(gt * 8.5) * 0.48 : 0;
+        neckRef.current.rotation.x = THREE.MathUtils.lerp(neckRef.current.rotation.x, targetPitch, 0.18);
+        neckRef.current.rotation.y = THREE.MathUtils.lerp(neckRef.current.rotation.y, targetYaw, 0.18);
+      }
+      return;
+    }
+
+    if (drag.mode === 'recovering') {
+      const rp = drag.recoverProgress;
+      // Shake off the dust & recover poise right where it landed
+      const shake = Math.sin(rp * Math.PI * 6) * (1 - rp);
+      root.rotation.x = drag.swingX;
+      root.rotation.z = shake * 0.22;
+
+      if (legFL.current) legFL.current.rotation.x = THREE.MathUtils.lerp(legFL.current.rotation.x, 0, 0.25);
+      if (legFR.current) legFR.current.rotation.x = THREE.MathUtils.lerp(legFR.current.rotation.x, 0, 0.25);
+      if (legBL.current) legBL.current.rotation.x = THREE.MathUtils.lerp(legBL.current.rotation.x, 0, 0.25);
+      if (legBR.current) legBR.current.rotation.x = THREE.MathUtils.lerp(legBR.current.rotation.x, 0, 0.25);
+
+      if (neckRef.current) {
+        neckRef.current.rotation.x = THREE.MathUtils.lerp(neckRef.current.rotation.x, -0.18, 0.14);
+        neckRef.current.rotation.y = shake * 0.42;
+      }
+      return;
+    }
+
+    if (!scrollStore.reducedMotion) {
+      walkClockRef.current += dt;
+    }
+    const t = scrollStore.reducedMotion ? phase : walkClockRef.current * speed + phase;
+    const { angle, grazing } = getDeerAngle(t);
+
+    const x = centerRef.current.cx + Math.cos(angle) * rx;
+    const z = centerRef.current.cz + Math.sin(angle) * rz;
     const dx = -Math.sin(angle) * rx;
     const dz = Math.cos(angle) * rz;
 
     root.position.set(x, 0, z);
-    root.rotation.y = Math.atan2(dx, dz);
+    root.rotation.set(0, Math.atan2(dx, dz), 0);
 
     const stride = scrollStore.reducedMotion || grazing ? 0 : Math.sin(clock.getElapsedTime() * 5.2 + phase) * 0.42;
     if (legFL.current) legFL.current.rotation.x = stride;
@@ -142,11 +287,16 @@ function LowPolyDeer({ cx, cz, rx, rz, speed, phase, scale = 1, hasAntlers = fal
     if (neckRef.current) {
       const targetPitch = grazing ? 0.92 + Math.sin(clock.getElapsedTime() * 3.5) * 0.08 : -0.18;
       neckRef.current.rotation.x = THREE.MathUtils.lerp(neckRef.current.rotation.x, targetPitch, 0.08);
+      neckRef.current.rotation.y = THREE.MathUtils.lerp(neckRef.current.rotation.y, 0, 0.1);
     }
   });
 
   return (
-    <group ref={rootRef} visible={false}>
+    <group ref={rootRef} visible={false} {...bind}>
+      {/* Generous grab hitbox */}
+      <mesh position={[0, 0.78, 0.08]} material={HITBOX_MAT}>
+        <sphereGeometry args={[0.78, 7, 7]} />
+      </mesh>
       {/* Sculpted torso */}
       <mesh position={[0, 0.82, 0]} material={coatMat}>
         <boxGeometry args={[0.34, 0.34, 0.88]} />
@@ -246,11 +396,30 @@ function LowPolyFox({ cx, cz, rx, rz, speed, phase, growStart = 0.72, growEnd = 
   const legBL = useRef(null);
   const legBR = useRef(null);
 
+  const walkClockRef = useRef(0);
+  const centerRef = useRef({ cx, cz });
+
   const orangeMat = useMemo(() => getFlatMaterial('#df6522'), []);
   const whiteMat = useMemo(() => getFlatMaterial('#f5efe6'), []);
   const darkMat = useMemo(() => getFlatMaterial('#2b201b'), []);
 
-  useFrame(({ clock }) => {
+  const { bind, stepDrag } = useCreatureDrag({
+    rootRef,
+    liftHeight: 1.6,
+    minHeight: 0.6,
+    maxHeight: 12,
+    maxRadius: 23,
+    auraRadius: 0.62,
+    isAirborne: false,
+    dustScale: 0.85,
+    onDropLanded: (worldPos) => {
+      const t = scrollStore.reducedMotion ? phase : walkClockRef.current * speed + phase;
+      centerRef.current.cx = worldPos.x - Math.cos(t) * rx;
+      centerRef.current.cz = worldPos.z - Math.sin(t) * rz;
+    },
+  });
+
+  useFrame(({ clock }, rawDelta) => {
     const root = rootRef.current;
     if (!root) return;
     const p = scrollStore.current;
@@ -260,17 +429,67 @@ function LowPolyFox({ cx, cz, rx, rz, speed, phase, growStart = 0.72, growEnd = 
       return;
     }
     root.visible = true;
-    root.scale.setScalar(g);
 
-    const t = scrollStore.reducedMotion ? phase : clock.getElapsedTime() * speed + phase;
-    const x = cx + Math.cos(t) * rx;
-    const z = cz + Math.sin(t) * rz;
+    const dt = Math.min(rawDelta, 0.05);
+    const drag = stepDrag(dt);
+    root.scale.set(g * drag.squashXZ, g * drag.squashY, g * drag.squashXZ);
+
+    if (drag.mode === 'grabbed' || drag.mode === 'falling') {
+      const gt = drag.grabTime;
+      const isGrabbed = drag.mode === 'grabbed';
+
+      // Helpless dangling & squirming
+      root.rotation.x = drag.swingX + (isGrabbed ? 0.2 : 0.32);
+      root.rotation.z = drag.swingZ;
+      if (isGrabbed) {
+        root.rotation.y += Math.sin(gt * 5.2) * dt * 1.9;
+      }
+
+      // Air-swimming furious paw paddling
+      const paddle = Math.sin(gt * 28 + phase) * 1.05;
+      const paddleBack = Math.sin(gt * 28 + phase + 1.0) * 0.95;
+      if (legFL.current) legFL.current.rotation.x = paddle;
+      if (legFR.current) legFR.current.rotation.x = -paddle;
+      if (legBL.current) legBL.current.rotation.x = -paddleBack;
+      if (legBR.current) legBR.current.rotation.x = paddleBack;
+
+      // Helicopter bushy tail panic wag
+      if (tailRef.current) {
+        tailRef.current.rotation.y = Math.sin(gt * 24) * 0.95;
+        tailRef.current.rotation.x = 0.42 + Math.cos(gt * 18) * 0.3;
+      }
+      return;
+    }
+
+    if (drag.mode === 'recovering') {
+      const rp = drag.recoverProgress;
+      const shake = Math.sin(rp * Math.PI * 7) * (1 - rp);
+      root.rotation.x = drag.swingX;
+      root.rotation.z = shake * 0.3;
+
+      if (legFL.current) legFL.current.rotation.x = THREE.MathUtils.lerp(legFL.current.rotation.x, 0, 0.25);
+      if (legFR.current) legFR.current.rotation.x = THREE.MathUtils.lerp(legFR.current.rotation.x, 0, 0.25);
+      if (legBL.current) legBL.current.rotation.x = THREE.MathUtils.lerp(legBL.current.rotation.x, 0, 0.25);
+      if (legBR.current) legBR.current.rotation.x = THREE.MathUtils.lerp(legBR.current.rotation.x, 0, 0.25);
+      if (tailRef.current) {
+        tailRef.current.rotation.y = shake * 0.85;
+        tailRef.current.rotation.x = THREE.MathUtils.lerp(tailRef.current.rotation.x, 0, 0.2);
+      }
+      return;
+    }
+
+    if (!scrollStore.reducedMotion) {
+      walkClockRef.current += dt;
+    }
+    const t = scrollStore.reducedMotion ? phase : walkClockRef.current * speed + phase;
+    const x = centerRef.current.cx + Math.cos(t) * rx;
+    const z = centerRef.current.cz + Math.sin(t) * rz;
     const dx = -Math.sin(t) * rx;
     const dz = Math.cos(t) * rz;
 
     const bounce = scrollStore.reducedMotion ? 0 : Math.abs(Math.sin(clock.getElapsedTime() * 8 + phase)) * 0.035;
     root.position.set(x, bounce, z);
-    root.rotation.y = Math.atan2(dx, dz);
+    root.rotation.set(0, Math.atan2(dx, dz), 0);
 
     const stride = scrollStore.reducedMotion ? 0 : Math.sin(clock.getElapsedTime() * 8 + phase) * 0.55;
     if (legFL.current) legFL.current.rotation.x = stride;
@@ -279,11 +498,16 @@ function LowPolyFox({ cx, cz, rx, rz, speed, phase, growStart = 0.72, growEnd = 
     if (legBL.current) legBL.current.rotation.x = -stride;
     if (tailRef.current) {
       tailRef.current.rotation.y = scrollStore.reducedMotion ? 0 : Math.sin(clock.getElapsedTime() * 6 + phase) * 0.35;
+      tailRef.current.rotation.x = 0;
     }
   });
 
   return (
-    <group ref={rootRef} visible={false}>
+    <group ref={rootRef} visible={false} {...bind}>
+      {/* Generous grab hitbox */}
+      <mesh position={[0, 0.38, 0.05]} material={HITBOX_MAT}>
+        <sphereGeometry args={[0.56, 7, 7]} />
+      </mesh>
       {/* Torso */}
       <mesh position={[0, 0.36, 0]} material={orangeMat}>
         <boxGeometry args={[0.22, 0.2, 0.54]} />
@@ -352,10 +576,30 @@ function SoaringBird({ cfg }) {
   const lwRef = useRef(null);
   const rwRef = useRef(null);
 
+  const flightClockRef = useRef(0);
+  const centerRef = useRef({ cx: cfg.cx, cz: cfg.cz, y: cfg.y });
+
   const bodyMat = useMemo(() => getFlatMaterial('#f8fafc', { roughness: 0.6 }), []);
   const wingTipMat = useMemo(() => getFlatMaterial('#475569', { roughness: 0.65 }), []);
 
-  useFrame(({ clock }) => {
+  const { bind, stepDrag } = useCreatureDrag({
+    rootRef,
+    liftHeight: 0.35,
+    minHeight: 1.8,
+    maxHeight: 15,
+    maxRadius: 24,
+    auraRadius: 0.62 * cfg.scale,
+    isAirborne: true,
+    dustScale: 0.72 * cfg.scale,
+    onDropLanded: (worldPos) => {
+      const t = scrollStore.reducedMotion ? cfg.phase : flightClockRef.current * cfg.speed + cfg.phase;
+      centerRef.current.cx = worldPos.x - Math.cos(t) * cfg.r;
+      centerRef.current.cz = worldPos.z - Math.sin(t) * cfg.r;
+      centerRef.current.y = Math.max(3.2, worldPos.y - Math.sin(t * 2.2) * 0.65);
+    },
+  });
+
+  useFrame(({ clock }, rawDelta) => {
     const root = rootRef.current;
     if (!root) return;
     const p = scrollStore.current;
@@ -365,27 +609,69 @@ function SoaringBird({ cfg }) {
       return;
     }
     root.visible = true;
-    root.scale.setScalar(cfg.scale * vis);
 
-    const t = scrollStore.reducedMotion ? cfg.phase : clock.getElapsedTime() * cfg.speed + cfg.phase;
-    const x = cfg.cx + Math.cos(t) * cfg.r;
-    const z = cfg.cz + Math.sin(t) * cfg.r;
-    const y = cfg.y + Math.sin(t * 2.2) * 0.65;
+    const dt = Math.min(rawDelta, 0.05);
+    const drag = stepDrag(dt);
+    const baseS = cfg.scale * vis;
+    root.scale.set(baseS * drag.squashXZ, baseS * drag.squashY, baseS * drag.squashXZ);
+
+    const elapsed = clock.getElapsedTime();
+
+    if (drag.mode === 'grabbed') {
+      const gt = drag.grabTime;
+      // Indignant ruffled wing-flapping & pitching in mid-air
+      root.rotation.set(
+        drag.swingX + Math.sin(gt * 12) * 0.34,
+        root.rotation.y + Math.sin(gt * 4.2) * dt * 1.6,
+        drag.swingZ + Math.cos(gt * 15) * 0.42
+      );
+      const panicFlap = Math.sin(elapsed * 28 + cfg.phase * 4) * 1.08;
+      if (lwRef.current) lwRef.current.rotation.z = panicFlap;
+      if (rwRef.current) rwRef.current.rotation.z = -panicFlap;
+      return;
+    }
+
+    if (!scrollStore.reducedMotion) {
+      flightClockRef.current += dt;
+    }
+    const t = scrollStore.reducedMotion ? cfg.phase : flightClockRef.current * cfg.speed + cfg.phase;
+    const c = centerRef.current;
+    const x = c.cx + Math.cos(t) * cfg.r;
+    const z = c.cz + Math.sin(t) * cfg.r;
+    const y = c.y + Math.sin(t * 2.2) * 0.65;
     const dx = -Math.sin(t) * cfg.r;
     const dz = Math.cos(t) * cfg.r;
+
+    if (drag.mode === 'recovering') {
+      const rp = drag.recoverProgress;
+      root.position.lerp(_tmpTarget.set(x, y, z), 1 - Math.exp(-6 * dt));
+      root.rotation.set(
+        drag.swingX,
+        Math.atan2(dx, dz),
+        -0.22 + Math.sin(rp * Math.PI * 4) * (1 - rp) * 0.4
+      );
+      const fastFlap = Math.sin(elapsed * (20 - rp * 12) + cfg.phase * 4) * 0.9;
+      if (lwRef.current) lwRef.current.rotation.z = fastFlap;
+      if (rwRef.current) rwRef.current.rotation.z = -fastFlap;
+      return;
+    }
 
     root.position.set(x, y, z);
     root.rotation.set(0, Math.atan2(dx, dz), -0.22); // subtle inward bank
 
     const flap = scrollStore.reducedMotion
       ? 0.15
-      : Math.sin(clock.getElapsedTime() * 6.8 + cfg.phase * 4) * 0.58;
+      : Math.sin(elapsed * 6.8 + cfg.phase * 4) * 0.58;
     if (lwRef.current) lwRef.current.rotation.z = flap;
     if (rwRef.current) rwRef.current.rotation.z = -flap;
   });
 
   return (
-    <group ref={rootRef} visible={false}>
+    <group ref={rootRef} visible={false} {...bind}>
+      {/* Generous hitbox so soaring birds can be plucked out of the sky */}
+      <mesh material={HITBOX_MAT}>
+        <sphereGeometry args={[0.78, 7, 7]} />
+      </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} material={bodyMat}>
         <coneGeometry args={[0.075, 0.44, 5]} />
       </mesh>

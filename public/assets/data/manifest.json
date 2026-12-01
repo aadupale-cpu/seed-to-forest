@@ -159,40 +159,34 @@
  ],
  "stages": [
   {
-   "id": "soil",
-   "from": 0,
-   "to": 0.15,
-   "title": "It starts underground."
-  },
-  {
    "id": "seed",
-   "from": 0.15,
-   "to": 0.3,
-   "title": "One seed. Everything inside."
+   "from": 0,
+   "to": 0.28,
+   "title": "One seed. Limitless potential."
   },
   {
    "id": "seedling",
-   "from": 0.3,
-   "to": 0.45,
-   "title": "It reaches for light."
+   "from": 0.28,
+   "to": 0.5,
+   "title": "Reaching for the light. A hope."
   },
   {
-   "id": "plant",
-   "from": 0.45,
-   "to": 0.6,
-   "title": "Roots hold. Leaves open."
-  },
-  {
-   "id": "more_plants",
-   "from": 0.6,
-   "to": 0.8,
-   "title": "Then it spreads."
+   "id": "spreading",
+   "from": 0.5,
+   "to": 0.72,
+   "title": "Spreading. It's contagious."
   },
   {
    "id": "forest",
-   "from": 0.8,
+   "from": 0.72,
+   "to": 0.88,
+   "title": "Nature grows. We build."
+  },
+  {
+   "id": "together",
+   "from": 0.88,
    "to": 1,
-   "title": "I grow things. Let's build yours."
+   "title": "Let's make something happen."
   }
  ],
  "camera_keyframes": [
