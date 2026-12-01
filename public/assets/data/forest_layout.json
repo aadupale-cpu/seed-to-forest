@@ -1,0 +1,2291 @@
+{
+ "note": "x/z metres, ground at y=0. scale 1 = native model size. growStart/growEnd = scroll progress window (0-1) in which scale eases 0 -> scale.",
+ "instances": [
+  {
+   "asset": "tree_broadleaf",
+   "x": 25.038,
+   "z": 19.82,
+   "scale": 1.142,
+   "rotY": 0.493,
+   "growStart": 0.92,
+   "growEnd": 0.99
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 13.416,
+   "z": -19.798,
+   "scale": 1.156,
+   "rotY": 4.553,
+   "growStart": 0.852,
+   "growEnd": 0.922
+  },
+  {
+   "asset": "tree_pine",
+   "x": 6.311,
+   "z": 24.801,
+   "scale": 1.118,
+   "rotY": 5.06,
+   "growStart": 0.868,
+   "growEnd": 0.938
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -12.24,
+   "z": -26.59,
+   "scale": 1.253,
+   "rotY": 0.344,
+   "growStart": 0.907,
+   "growEnd": 0.977
+  },
+  {
+   "asset": "tree_pine",
+   "x": 19.972,
+   "z": 5.979,
+   "scale": 1.053,
+   "rotY": 2.642,
+   "growStart": 0.835,
+   "growEnd": 0.905
+  },
+  {
+   "asset": "tree_pine",
+   "x": 2.656,
+   "z": -5.181,
+   "scale": 1.162,
+   "rotY": 1.715,
+   "growStart": 0.724,
+   "growEnd": 0.794
+  },
+  {
+   "asset": "tree_pine",
+   "x": 12.778,
+   "z": 15.013,
+   "scale": 1.143,
+   "rotY": 3.098,
+   "growStart": 0.83,
+   "growEnd": 0.9
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 21.732,
+   "z": -11.799,
+   "scale": 1.181,
+   "rotY": 1.307,
+   "growStart": 0.862,
+   "growEnd": 0.932
+  },
+  {
+   "asset": "tree_pine",
+   "x": 5.519,
+   "z": 2.032,
+   "scale": 0.934,
+   "rotY": 0.324,
+   "growStart": 0.707,
+   "growEnd": 0.777
+  },
+  {
+   "asset": "tree_pine",
+   "x": -9.997,
+   "z": -19.918,
+   "scale": 1.287,
+   "rotY": 0.924,
+   "growStart": 0.846,
+   "growEnd": 0.916
+  },
+  {
+   "asset": "tree_pine",
+   "x": 18.987,
+   "z": -14.247,
+   "scale": 0.931,
+   "rotY": 3.539,
+   "growStart": 0.868,
+   "growEnd": 0.938
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -4.643,
+   "z": 7.301,
+   "scale": 1.048,
+   "rotY": 4.897,
+   "growStart": 0.735,
+   "growEnd": 0.805
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -11.026,
+   "z": 17.344,
+   "scale": 1.229,
+   "rotY": 5.412,
+   "growStart": 0.839,
+   "growEnd": 0.909
+  },
+  {
+   "asset": "tree_young",
+   "x": 6.056,
+   "z": -23.236,
+   "scale": 0.915,
+   "rotY": 5.34,
+   "growStart": 0.861,
+   "growEnd": 0.931
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -0.68,
+   "z": -19.598,
+   "scale": 0.83,
+   "rotY": 1.52,
+   "growStart": 0.822,
+   "growEnd": 0.892
+  },
+  {
+   "asset": "tree_young",
+   "x": -12.815,
+   "z": -5.141,
+   "scale": 1.032,
+   "rotY": 6.045,
+   "growStart": 0.783,
+   "growEnd": 0.853
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -20.555,
+   "z": -5.169,
+   "scale": 1.181,
+   "rotY": 0.654,
+   "growStart": 0.829,
+   "growEnd": 0.899
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 11.604,
+   "z": -3.493,
+   "scale": 0.956,
+   "rotY": 2.997,
+   "growStart": 0.764,
+   "growEnd": 0.834
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 14.963,
+   "z": -28.741,
+   "scale": 0.833,
+   "rotY": 0.149,
+   "growStart": 0.931,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_pine",
+   "x": 19.445,
+   "z": 25.625,
+   "scale": 1.265,
+   "rotY": 3.744,
+   "growStart": 0.93,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_pine",
+   "x": -10.093,
+   "z": 22.2,
+   "scale": 1.126,
+   "rotY": 6.059,
+   "growStart": 0.872,
+   "growEnd": 0.942
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 11.912,
+   "z": 29.778,
+   "scale": 1.109,
+   "rotY": 0.007,
+   "growStart": 0.931,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_pine",
+   "x": -6.407,
+   "z": -15.255,
+   "scale": 1.126,
+   "rotY": 2.317,
+   "growStart": 0.806,
+   "growEnd": 0.876
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -1.239,
+   "z": -11.136,
+   "scale": 0.891,
+   "rotY": 5.776,
+   "growStart": 0.76,
+   "growEnd": 0.83
+  },
+  {
+   "asset": "tree_young",
+   "x": -9.618,
+   "z": -15.354,
+   "scale": 0.98,
+   "rotY": 4.956,
+   "growStart": 0.809,
+   "growEnd": 0.879
+  },
+  {
+   "asset": "tree_pine",
+   "x": -24.566,
+   "z": -20.222,
+   "scale": 1.053,
+   "rotY": 0.778,
+   "growStart": 0.92,
+   "growEnd": 0.99
+  },
+  {
+   "asset": "tree_pine",
+   "x": 15.524,
+   "z": 4.954,
+   "scale": 1.109,
+   "rotY": 5.773,
+   "growStart": 0.797,
+   "growEnd": 0.867
+  },
+  {
+   "asset": "tree_pine",
+   "x": 7.369,
+   "z": 4.6,
+   "scale": 1.265,
+   "rotY": 2.856,
+   "growStart": 0.738,
+   "growEnd": 0.808
+  },
+  {
+   "asset": "tree_young",
+   "x": -15.099,
+   "z": 21.279,
+   "scale": 1.28,
+   "rotY": 5.145,
+   "growStart": 0.886,
+   "growEnd": 0.956
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 3.319,
+   "z": 16.998,
+   "scale": 0.905,
+   "rotY": 5.895,
+   "growStart": 0.805,
+   "growEnd": 0.875
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 24.321,
+   "z": 22.501,
+   "scale": 1.178,
+   "rotY": 6.097,
+   "growStart": 0.942,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_young",
+   "x": -18.921,
+   "z": 3.428,
+   "scale": 1.078,
+   "rotY": 6.205,
+   "growStart": 0.823,
+   "growEnd": 0.893
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 4.44,
+   "z": -2.407,
+   "scale": 0.894,
+   "rotY": 4.33,
+   "growStart": 0.719,
+   "growEnd": 0.789
+  },
+  {
+   "asset": "tree_pine",
+   "x": -4.82,
+   "z": -10.67,
+   "scale": 0.866,
+   "rotY": 5.933,
+   "growStart": 0.763,
+   "growEnd": 0.833
+  },
+  {
+   "asset": "tree_pine",
+   "x": 9.84,
+   "z": -25.287,
+   "scale": 1.002,
+   "rotY": 5.568,
+   "growStart": 0.886,
+   "growEnd": 0.956
+  },
+  {
+   "asset": "tree_young",
+   "x": 3.354,
+   "z": -27.395,
+   "scale": 1.0,
+   "rotY": 1.754,
+   "growStart": 0.891,
+   "growEnd": 0.961
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -22.336,
+   "z": 1.588,
+   "scale": 0.91,
+   "rotY": 3.633,
+   "growStart": 0.848,
+   "growEnd": 0.918
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -26.007,
+   "z": -11.925,
+   "scale": 0.936,
+   "rotY": 0.877,
+   "growStart": 0.89,
+   "growEnd": 0.96
+  },
+  {
+   "asset": "tree_pine",
+   "x": -11.218,
+   "z": 13.823,
+   "scale": 0.911,
+   "rotY": 6.276,
+   "growStart": 0.804,
+   "growEnd": 0.874
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -5.173,
+   "z": 2.957,
+   "scale": 1.248,
+   "rotY": 4.493,
+   "growStart": 0.719,
+   "growEnd": 0.789
+  },
+  {
+   "asset": "tree_pine",
+   "x": -4.867,
+   "z": -2.107,
+   "scale": 0.89,
+   "rotY": 5.202,
+   "growStart": 0.719,
+   "growEnd": 0.789
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 28.449,
+   "z": 0.002,
+   "scale": 1.182,
+   "rotY": 5.712,
+   "growStart": 0.897,
+   "growEnd": 0.967
+  },
+  {
+   "asset": "tree_pine",
+   "x": -6.157,
+   "z": -29.92,
+   "scale": 0.82,
+   "rotY": 6.086,
+   "growStart": 0.92,
+   "growEnd": 0.99
+  },
+  {
+   "asset": "tree_pine",
+   "x": -7.365,
+   "z": -26.844,
+   "scale": 0.86,
+   "rotY": 4.068,
+   "growStart": 0.897,
+   "growEnd": 0.967
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 26.206,
+   "z": 13.15,
+   "scale": 1.242,
+   "rotY": 5.359,
+   "growStart": 0.904,
+   "growEnd": 0.974
+  },
+  {
+   "asset": "tree_pine",
+   "x": 1.975,
+   "z": -24.856,
+   "scale": 0.944,
+   "rotY": 3.588,
+   "growStart": 0.878,
+   "growEnd": 0.948
+  },
+  {
+   "asset": "tree_pine",
+   "x": -3.157,
+   "z": 19.839,
+   "scale": 1.002,
+   "rotY": 4.311,
+   "growStart": 0.822,
+   "growEnd": 0.892
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 0.126,
+   "z": 30.146,
+   "scale": 1.267,
+   "rotY": 4.823,
+   "growStart": 0.919,
+   "growEnd": 0.989
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 13.648,
+   "z": 27.697,
+   "scale": 1.158,
+   "rotY": 5.192,
+   "growStart": 0.906,
+   "growEnd": 0.976
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -16.889,
+   "z": 12.097,
+   "scale": 1.268,
+   "rotY": 1.654,
+   "growStart": 0.833,
+   "growEnd": 0.903
+  },
+  {
+   "asset": "tree_young",
+   "x": 19.068,
+   "z": 0.402,
+   "scale": 1.065,
+   "rotY": 5.724,
+   "growStart": 0.829,
+   "growEnd": 0.899
+  },
+  {
+   "asset": "tree_pine",
+   "x": 4.317,
+   "z": -19.002,
+   "scale": 1.028,
+   "rotY": 5.326,
+   "growStart": 0.826,
+   "growEnd": 0.896
+  },
+  {
+   "asset": "tree_young",
+   "x": 7.444,
+   "z": -3.466,
+   "scale": 0.964,
+   "rotY": 1.793,
+   "growStart": 0.74,
+   "growEnd": 0.81
+  },
+  {
+   "asset": "tree_pine",
+   "x": 30.12,
+   "z": -3.39,
+   "scale": 1.202,
+   "rotY": 2.819,
+   "growStart": 0.918,
+   "growEnd": 0.988
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -13.048,
+   "z": 29.735,
+   "scale": 0.927,
+   "rotY": 2.293,
+   "growStart": 0.921,
+   "growEnd": 0.991
+  },
+  {
+   "asset": "tree_young",
+   "x": -9.884,
+   "z": 26.636,
+   "scale": 1.009,
+   "rotY": 4.644,
+   "growStart": 0.892,
+   "growEnd": 0.962
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -27.173,
+   "z": 17.065,
+   "scale": 0.928,
+   "rotY": 0.513,
+   "growStart": 0.934,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 18.198,
+   "z": -10.907,
+   "scale": 1.088,
+   "rotY": 1.766,
+   "growStart": 0.833,
+   "growEnd": 0.903
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 30.475,
+   "z": -6.528,
+   "scale": 0.973,
+   "rotY": 2.712,
+   "growStart": 0.925,
+   "growEnd": 0.995
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 0.419,
+   "z": 10.001,
+   "scale": 0.993,
+   "rotY": 0.737,
+   "growStart": 0.759,
+   "growEnd": 0.829
+  },
+  {
+   "asset": "tree_young",
+   "x": -16.993,
+   "z": 8.746,
+   "scale": 0.964,
+   "rotY": 1.981,
+   "growStart": 0.831,
+   "growEnd": 0.901
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -6.097,
+   "z": 22.868,
+   "scale": 1.06,
+   "rotY": 4.731,
+   "growStart": 0.852,
+   "growEnd": 0.922
+  },
+  {
+   "asset": "tree_pine",
+   "x": 5.072,
+   "z": 29.888,
+   "scale": 1.143,
+   "rotY": 4.452,
+   "growStart": 0.905,
+   "growEnd": 0.975
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 17.012,
+   "z": -22.877,
+   "scale": 1.299,
+   "rotY": 3.71,
+   "growStart": 0.901,
+   "growEnd": 0.971
+  },
+  {
+   "asset": "tree_young",
+   "x": 10.239,
+   "z": 11.518,
+   "scale": 1.095,
+   "rotY": 1.491,
+   "growStart": 0.793,
+   "growEnd": 0.863
+  },
+  {
+   "asset": "tree_pine",
+   "x": -28.887,
+   "z": 5.674,
+   "scale": 0.987,
+   "rotY": 5.127,
+   "growStart": 0.895,
+   "growEnd": 0.965
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.752,
+   "z": -0.892,
+   "scale": 1.136,
+   "rotY": 2.718,
+   "growStart": 0.733,
+   "growEnd": 0.803
+  },
+  {
+   "asset": "tree_young",
+   "x": 21.928,
+   "z": -6.305,
+   "scale": 0.847,
+   "rotY": 3.849,
+   "growStart": 0.855,
+   "growEnd": 0.925
+  },
+  {
+   "asset": "tree_young",
+   "x": 6.275,
+   "z": 14.536,
+   "scale": 0.886,
+   "rotY": 2.828,
+   "growStart": 0.802,
+   "growEnd": 0.872
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 24.972,
+   "z": -20.209,
+   "scale": 0.981,
+   "rotY": 3.267,
+   "growStart": 0.923,
+   "growEnd": 0.993
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 17.082,
+   "z": 17.251,
+   "scale": 1.013,
+   "rotY": 3.13,
+   "growStart": 0.866,
+   "growEnd": 0.936
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -18.042,
+   "z": 25.618,
+   "scale": 0.982,
+   "rotY": 4.203,
+   "growStart": 0.918,
+   "growEnd": 0.988
+  },
+  {
+   "asset": "tree_young",
+   "x": -26.067,
+   "z": 13.486,
+   "scale": 1.075,
+   "rotY": 0.485,
+   "growStart": 0.907,
+   "growEnd": 0.977
+  },
+  {
+   "asset": "tree_young",
+   "x": 26.08,
+   "z": -2.074,
+   "scale": 0.958,
+   "rotY": 1.4,
+   "growStart": 0.875,
+   "growEnd": 0.945
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -15.585,
+   "z": -7.693,
+   "scale": 1.195,
+   "rotY": 1.776,
+   "growStart": 0.803,
+   "growEnd": 0.873
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -25.494,
+   "z": -8.126,
+   "scale": 1.287,
+   "rotY": 5.843,
+   "growStart": 0.888,
+   "growEnd": 0.958
+  },
+  {
+   "asset": "tree_young",
+   "x": 19.328,
+   "z": 21.136,
+   "scale": 1.253,
+   "rotY": 1.072,
+   "growStart": 0.897,
+   "growEnd": 0.967
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -7.4,
+   "z": 0.534,
+   "scale": 0.946,
+   "rotY": 0.161,
+   "growStart": 0.733,
+   "growEnd": 0.803
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -20.383,
+   "z": -1.143,
+   "scale": 1.141,
+   "rotY": 0.303,
+   "growStart": 0.825,
+   "growEnd": 0.895
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -30.22,
+   "z": -4.979,
+   "scale": 1.145,
+   "rotY": 0.919,
+   "growStart": 0.906,
+   "growEnd": 0.976
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 16.126,
+   "z": -13.582,
+   "scale": 1.175,
+   "rotY": 0.222,
+   "growStart": 0.831,
+   "growEnd": 0.901
+  },
+  {
+   "asset": "tree_young",
+   "x": 25.532,
+   "z": 1.223,
+   "scale": 1.238,
+   "rotY": 1.667,
+   "growStart": 0.867,
+   "growEnd": 0.937
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 14.025,
+   "z": -6.463,
+   "scale": 1.16,
+   "rotY": 5.852,
+   "growStart": 0.788,
+   "growEnd": 0.858
+  },
+  {
+   "asset": "tree_young",
+   "x": -4.043,
+   "z": -18.958,
+   "scale": 1.094,
+   "rotY": 5.552,
+   "growStart": 0.814,
+   "growEnd": 0.884
+  },
+  {
+   "asset": "tree_pine",
+   "x": -23.259,
+   "z": -10.004,
+   "scale": 1.194,
+   "rotY": 4.452,
+   "growStart": 0.863,
+   "growEnd": 0.933
+  },
+  {
+   "asset": "tree_pine",
+   "x": 9.832,
+   "z": -18.297,
+   "scale": 1.278,
+   "rotY": 3.192,
+   "growStart": 0.837,
+   "growEnd": 0.907
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -17.967,
+   "z": 0.877,
+   "scale": 1.151,
+   "rotY": 3.768,
+   "growStart": 0.821,
+   "growEnd": 0.891
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -1.205,
+   "z": -25.634,
+   "scale": 0.809,
+   "rotY": 5.432,
+   "growStart": 0.876,
+   "growEnd": 0.946
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -12.922,
+   "z": -20.171,
+   "scale": 0.999,
+   "rotY": 3.152,
+   "growStart": 0.869,
+   "growEnd": 0.939
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -29.915,
+   "z": -7.826,
+   "scale": 0.977,
+   "rotY": 0.737,
+   "growStart": 0.914,
+   "growEnd": 0.984
+  },
+  {
+   "asset": "tree_pine",
+   "x": 16.93,
+   "z": 2.09,
+   "scale": 1.096,
+   "rotY": 3.838,
+   "growStart": 0.808,
+   "growEnd": 0.878
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -0.817,
+   "z": 25.766,
+   "scale": 0.887,
+   "rotY": 0.615,
+   "growStart": 0.868,
+   "growEnd": 0.938
+  },
+  {
+   "asset": "tree_pine",
+   "x": -21.247,
+   "z": -18.566,
+   "scale": 0.86,
+   "rotY": 1.121,
+   "growStart": 0.897,
+   "growEnd": 0.967
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 25.818,
+   "z": -11.452,
+   "scale": 0.881,
+   "rotY": 4.056,
+   "growStart": 0.894,
+   "growEnd": 0.964
+  },
+  {
+   "asset": "tree_pine",
+   "x": -25.608,
+   "z": 10.031,
+   "scale": 0.864,
+   "rotY": 4.862,
+   "growStart": 0.891,
+   "growEnd": 0.961
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -7.392,
+   "z": 5.623,
+   "scale": 0.84,
+   "rotY": 0.575,
+   "growStart": 0.737,
+   "growEnd": 0.807
+  },
+  {
+   "asset": "tree_young",
+   "x": 10.931,
+   "z": -30.393,
+   "scale": 0.988,
+   "rotY": 4.83,
+   "growStart": 0.927,
+   "growEnd": 0.997
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -21.056,
+   "z": -12.404,
+   "scale": 1.125,
+   "rotY": 3.022,
+   "growStart": 0.856,
+   "growEnd": 0.926
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -13.028,
+   "z": -1.501,
+   "scale": 0.924,
+   "rotY": 4.509,
+   "growStart": 0.77,
+   "growEnd": 0.84
+  },
+  {
+   "asset": "tree_pine",
+   "x": 18.922,
+   "z": -4.146,
+   "scale": 1.174,
+   "rotY": 6.245,
+   "growStart": 0.815,
+   "growEnd": 0.885
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 20.445,
+   "z": 11.843,
+   "scale": 1.213,
+   "rotY": 3.718,
+   "growStart": 0.862,
+   "growEnd": 0.932
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -1.041,
+   "z": -6.641,
+   "scale": 1.179,
+   "rotY": 0.862,
+   "growStart": 0.728,
+   "growEnd": 0.798
+  },
+  {
+   "asset": "tree_pine",
+   "x": -1.981,
+   "z": 22.37,
+   "scale": 0.839,
+   "rotY": 4.053,
+   "growStart": 0.848,
+   "growEnd": 0.918
+  },
+  {
+   "asset": "tree_young",
+   "x": -26.768,
+   "z": 2.413,
+   "scale": 1.032,
+   "rotY": 3.083,
+   "growStart": 0.878,
+   "growEnd": 0.948
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 2.662,
+   "z": -11.999,
+   "scale": 1.064,
+   "rotY": 4.904,
+   "growStart": 0.767,
+   "growEnd": 0.837
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -17.268,
+   "z": -14.438,
+   "scale": 0.9,
+   "rotY": 0.317,
+   "growStart": 0.848,
+   "growEnd": 0.918
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -14.085,
+   "z": 13.055,
+   "scale": 0.977,
+   "rotY": 1.693,
+   "growStart": 0.822,
+   "growEnd": 0.892
+  },
+  {
+   "asset": "tree_pine",
+   "x": -24.83,
+   "z": -22.966,
+   "scale": 1.239,
+   "rotY": 1.802,
+   "growStart": 0.939,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 24.679,
+   "z": 5.666,
+   "scale": 0.868,
+   "rotY": 4.296,
+   "growStart": 0.872,
+   "growEnd": 0.942
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 27.118,
+   "z": 15.764,
+   "scale": 0.893,
+   "rotY": 2.009,
+   "growStart": 0.915,
+   "growEnd": 0.985
+  },
+  {
+   "asset": "tree_young",
+   "x": 11.386,
+   "z": 22.17,
+   "scale": 0.902,
+   "rotY": 2.218,
+   "growStart": 0.859,
+   "growEnd": 0.929
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -17.654,
+   "z": -28.532,
+   "scale": 0.863,
+   "rotY": 1.925,
+   "growStart": 0.935,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 11.383,
+   "z": -13.385,
+   "scale": 1.102,
+   "rotY": 0.484,
+   "growStart": 0.81,
+   "growEnd": 0.88
+  },
+  {
+   "asset": "tree_young",
+   "x": 6.671,
+   "z": 20.364,
+   "scale": 0.942,
+   "rotY": 5.853,
+   "growStart": 0.849,
+   "growEnd": 0.919
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 15.203,
+   "z": -25.724,
+   "scale": 0.914,
+   "rotY": 2.27,
+   "growStart": 0.914,
+   "growEnd": 0.984
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 19.898,
+   "z": 8.88,
+   "scale": 1.076,
+   "rotY": 5.341,
+   "growStart": 0.843,
+   "growEnd": 0.913
+  },
+  {
+   "asset": "tree_pine",
+   "x": -21.883,
+   "z": 9.669,
+   "scale": 1.238,
+   "rotY": 4.035,
+   "growStart": 0.865,
+   "growEnd": 0.935
+  },
+  {
+   "asset": "tree_pine",
+   "x": 12.507,
+   "z": -9.558,
+   "scale": 1.294,
+   "rotY": 5.333,
+   "growStart": 0.804,
+   "growEnd": 0.874
+  },
+  {
+   "asset": "tree_pine",
+   "x": 31.809,
+   "z": 10.723,
+   "scale": 1.089,
+   "rotY": 5.5,
+   "growStart": 0.932,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -18.532,
+   "z": -24.115,
+   "scale": 0.914,
+   "rotY": 3.683,
+   "growStart": 0.91,
+   "growEnd": 0.98
+  },
+  {
+   "asset": "tree_pine",
+   "x": -11.829,
+   "z": -13.444,
+   "scale": 0.888,
+   "rotY": 1.397,
+   "growStart": 0.804,
+   "growEnd": 0.874
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 11.835,
+   "z": 5.515,
+   "scale": 0.807,
+   "rotY": 1.556,
+   "growStart": 0.778,
+   "growEnd": 0.848
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -22.193,
+   "z": -25.614,
+   "scale": 0.967,
+   "rotY": 5.402,
+   "growStart": 0.939,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -16.784,
+   "z": 5.449,
+   "scale": 0.97,
+   "rotY": 0.278,
+   "growStart": 0.814,
+   "growEnd": 0.884
+  },
+  {
+   "asset": "tree_young",
+   "x": -30.732,
+   "z": 12.453,
+   "scale": 1.281,
+   "rotY": 6.01,
+   "growStart": 0.935,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 21.935,
+   "z": -23.712,
+   "scale": 1.008,
+   "rotY": 0.223,
+   "growStart": 0.919,
+   "growEnd": 0.989
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -6.773,
+   "z": -19.193,
+   "scale": 1.039,
+   "rotY": 1.367,
+   "growStart": 0.832,
+   "growEnd": 0.902
+  },
+  {
+   "asset": "tree_pine",
+   "x": -10.991,
+   "z": -9.882,
+   "scale": 0.891,
+   "rotY": 1.23,
+   "growStart": 0.784,
+   "growEnd": 0.854
+  },
+  {
+   "asset": "tree_pine",
+   "x": 1.141,
+   "z": -30.006,
+   "scale": 1.058,
+   "rotY": 0.36,
+   "growStart": 0.913,
+   "growEnd": 0.983
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -12.083,
+   "z": 7.945,
+   "scale": 1.283,
+   "rotY": 2.629,
+   "growStart": 0.776,
+   "growEnd": 0.846
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -5.544,
+   "z": -7.991,
+   "scale": 0.873,
+   "rotY": 0.99,
+   "growStart": 0.746,
+   "growEnd": 0.816
+  },
+  {
+   "asset": "tree_pine",
+   "x": 25.218,
+   "z": -7.84,
+   "scale": 1.261,
+   "rotY": 0.673,
+   "growStart": 0.874,
+   "growEnd": 0.944
+  },
+  {
+   "asset": "tree_young",
+   "x": -0.116,
+   "z": -32.407,
+   "scale": 1.03,
+   "rotY": 1.923,
+   "growStart": 0.935,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_pine",
+   "x": -8.247,
+   "z": 11.603,
+   "scale": 1.262,
+   "rotY": 5.031,
+   "growStart": 0.776,
+   "growEnd": 0.846
+  },
+  {
+   "asset": "tree_pine",
+   "x": -32.28,
+   "z": 5.438,
+   "scale": 1.206,
+   "rotY": 2.727,
+   "growStart": 0.923,
+   "growEnd": 0.993
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -20.65,
+   "z": 16.207,
+   "scale": 1.28,
+   "rotY": 0.411,
+   "growStart": 0.87,
+   "growEnd": 0.94
+  },
+  {
+   "asset": "tree_young",
+   "x": -25.037,
+   "z": -5.236,
+   "scale": 0.95,
+   "rotY": 1.806,
+   "growStart": 0.875,
+   "growEnd": 0.945
+  },
+  {
+   "asset": "tree_pine",
+   "x": 7.266,
+   "z": 31.907,
+   "scale": 0.896,
+   "rotY": 3.352,
+   "growStart": 0.929,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 32.15,
+   "z": 6.414,
+   "scale": 0.926,
+   "rotY": 4.437,
+   "growStart": 0.923,
+   "growEnd": 0.993
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 26.186,
+   "z": -14.467,
+   "scale": 0.946,
+   "rotY": 2.855,
+   "growStart": 0.904,
+   "growEnd": 0.974
+  },
+  {
+   "asset": "tree_pine",
+   "x": 7.3,
+   "z": -12.999,
+   "scale": 1.014,
+   "rotY": 4.271,
+   "growStart": 0.796,
+   "growEnd": 0.866
+  },
+  {
+   "asset": "tree_young",
+   "x": 18.147,
+   "z": -7.931,
+   "scale": 1.158,
+   "rotY": 6.144,
+   "growStart": 0.82,
+   "growEnd": 0.89
+  },
+  {
+   "asset": "tree_pine",
+   "x": -25.747,
+   "z": -2.354,
+   "scale": 1.086,
+   "rotY": 1.085,
+   "growStart": 0.869,
+   "growEnd": 0.939
+  },
+  {
+   "asset": "tree_pine",
+   "x": 15.306,
+   "z": 9.296,
+   "scale": 1.008,
+   "rotY": 2.34,
+   "growStart": 0.816,
+   "growEnd": 0.886
+  },
+  {
+   "asset": "tree_pine",
+   "x": -24.061,
+   "z": 4.693,
+   "scale": 0.894,
+   "rotY": 0.475,
+   "growStart": 0.858,
+   "growEnd": 0.928
+  },
+  {
+   "asset": "tree_pine",
+   "x": 3.497,
+   "z": -9.181,
+   "scale": 1.078,
+   "rotY": 4.709,
+   "growStart": 0.757,
+   "growEnd": 0.827
+  },
+  {
+   "asset": "tree_pine",
+   "x": -29.322,
+   "z": 8.518,
+   "scale": 1.055,
+   "rotY": 5.919,
+   "growStart": 0.919,
+   "growEnd": 0.989
+  },
+  {
+   "asset": "tree_pine",
+   "x": 8.213,
+   "z": -6.137,
+   "scale": 0.853,
+   "rotY": 0.757,
+   "growStart": 0.754,
+   "growEnd": 0.824
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 8.224,
+   "z": -30.764,
+   "scale": 1.146,
+   "rotY": 0.998,
+   "growStart": 0.93,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 3.714,
+   "z": -32.934,
+   "scale": 1.243,
+   "rotY": 0.22,
+   "growStart": 0.926,
+   "growEnd": 0.996
+  },
+  {
+   "asset": "tree_pine",
+   "x": -28.601,
+   "z": -15.283,
+   "scale": 1.224,
+   "rotY": 3.392,
+   "growStart": 0.928,
+   "growEnd": 0.998
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -4.324,
+   "z": 13.885,
+   "scale": 0.919,
+   "rotY": 5.336,
+   "growStart": 0.791,
+   "growEnd": 0.861
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -11.814,
+   "z": 24.611,
+   "scale": 0.937,
+   "rotY": 0.318,
+   "growStart": 0.882,
+   "growEnd": 0.952
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 9.815,
+   "z": -22.177,
+   "scale": 0.813,
+   "rotY": 1.608,
+   "growStart": 0.868,
+   "growEnd": 0.938
+  },
+  {
+   "asset": "tree_pine",
+   "x": 12.08,
+   "z": 9.081,
+   "scale": 1.072,
+   "rotY": 6.034,
+   "growStart": 0.797,
+   "growEnd": 0.867
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 4.438,
+   "z": -15.063,
+   "scale": 0.844,
+   "rotY": 0.134,
+   "growStart": 0.8,
+   "growEnd": 0.87
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -10.45,
+   "z": 5.061,
+   "scale": 0.827,
+   "rotY": 0.033,
+   "growStart": 0.77,
+   "growEnd": 0.84
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -31.781,
+   "z": -2.094,
+   "scale": 1.012,
+   "rotY": 1.82,
+   "growStart": 0.926,
+   "growEnd": 0.996
+  },
+  {
+   "asset": "tree_young",
+   "x": 18.286,
+   "z": -26.154,
+   "scale": 1.167,
+   "rotY": 2.249,
+   "growStart": 0.922,
+   "growEnd": 0.992
+  },
+  {
+   "asset": "tree_pine",
+   "x": -32.009,
+   "z": -10.469,
+   "scale": 1.179,
+   "rotY": 2.145,
+   "growStart": 0.935,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 3.886,
+   "z": 7.012,
+   "scale": 0.841,
+   "rotY": 0.153,
+   "growStart": 0.725,
+   "growEnd": 0.795
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 33.775,
+   "z": -0.314,
+   "scale": 1.229,
+   "rotY": 5.313,
+   "growStart": 0.944,
+   "growEnd": 0.999
+  },
+  {
+   "asset": "tree_pine",
+   "x": -20.939,
+   "z": 20.062,
+   "scale": 1.112,
+   "rotY": 4.392,
+   "growStart": 0.893,
+   "growEnd": 0.963
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 12.11,
+   "z": 18.941,
+   "scale": 1.06,
+   "rotY": 5.47,
+   "growStart": 0.858,
+   "growEnd": 0.928
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": -31.081,
+   "z": 2.938,
+   "scale": 1.168,
+   "rotY": 0.168,
+   "growStart": 0.91,
+   "growEnd": 0.98
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 0.022,
+   "z": 17.842,
+   "scale": 0.885,
+   "rotY": 2.283,
+   "growStart": 0.816,
+   "growEnd": 0.886
+  },
+  {
+   "asset": "tree_broadleaf",
+   "x": 24.355,
+   "z": -4.84,
+   "scale": 1.294,
+   "rotY": 2.475,
+   "growStart": 0.868,
+   "growEnd": 0.938
+  },
+  {
+   "asset": "tree_pine",
+   "x": 24.47,
+   "z": 9.93,
+   "scale": 1.06,
+   "rotY": 3.851,
+   "growStart": 0.879,
+   "growEnd": 0.949
+  },
+  {
+   "asset": "tree_young",
+   "x": -18.539,
+   "z": -11.006,
+   "scale": 0.951,
+   "rotY": 0.023,
+   "growStart": 0.841,
+   "growEnd": 0.911
+  },
+  {
+   "asset": "tree_young",
+   "x": 28.714,
+   "z": 7.778,
+   "scale": 0.953,
+   "rotY": 6.268,
+   "growStart": 0.902,
+   "growEnd": 0.972
+  },
+  {
+   "asset": "bush",
+   "x": 17.547,
+   "z": 17.121,
+   "scale": 0.787,
+   "rotY": 6.246,
+   "growStart": 0.839,
+   "growEnd": 0.889
+  },
+  {
+   "asset": "bush",
+   "x": -10.044,
+   "z": 13.251,
+   "scale": 1.163,
+   "rotY": 2.622,
+   "growStart": 0.775,
+   "growEnd": 0.825
+  },
+  {
+   "asset": "bush",
+   "x": -28.806,
+   "z": 13.418,
+   "scale": 0.881,
+   "rotY": 2.437,
+   "growStart": 0.898,
+   "growEnd": 0.948
+  },
+  {
+   "asset": "bush",
+   "x": -14.042,
+   "z": -6.579,
+   "scale": 1.133,
+   "rotY": 4.118,
+   "growStart": 0.766,
+   "growEnd": 0.816
+  },
+  {
+   "asset": "bush",
+   "x": 19.243,
+   "z": 6.922,
+   "scale": 1.121,
+   "rotY": 5.586,
+   "growStart": 0.806,
+   "growEnd": 0.856
+  },
+  {
+   "asset": "bush",
+   "x": 29.562,
+   "z": 2.923,
+   "scale": 0.974,
+   "rotY": 4.207,
+   "growStart": 0.881,
+   "growEnd": 0.931
+  },
+  {
+   "asset": "bush",
+   "x": 7.889,
+   "z": -29.299,
+   "scale": 0.965,
+   "rotY": 4.009,
+   "growStart": 0.887,
+   "growEnd": 0.937
+  },
+  {
+   "asset": "bush",
+   "x": -1.507,
+   "z": -9.008,
+   "scale": 0.985,
+   "rotY": 4.88,
+   "growStart": 0.714,
+   "growEnd": 0.764
+  },
+  {
+   "asset": "bush",
+   "x": -22.51,
+   "z": -16.858,
+   "scale": 0.703,
+   "rotY": 1.355,
+   "growStart": 0.868,
+   "growEnd": 0.918
+  },
+  {
+   "asset": "bush",
+   "x": 23.197,
+   "z": 7.487,
+   "scale": 0.878,
+   "rotY": 5.94,
+   "growStart": 0.838,
+   "growEnd": 0.888
+  },
+  {
+   "asset": "bush",
+   "x": 0.546,
+   "z": 10.649,
+   "scale": 1.004,
+   "rotY": 2.289,
+   "growStart": 0.727,
+   "growEnd": 0.777
+  },
+  {
+   "asset": "bush",
+   "x": 11.642,
+   "z": 19.452,
+   "scale": 0.943,
+   "rotY": 2.839,
+   "growStart": 0.824,
+   "growEnd": 0.874
+  },
+  {
+   "asset": "bush",
+   "x": 10.04,
+   "z": -26.633,
+   "scale": 1.221,
+   "rotY": 6.046,
+   "growStart": 0.871,
+   "growEnd": 0.921
+  },
+  {
+   "asset": "bush",
+   "x": 27.969,
+   "z": 9.004,
+   "scale": 1.206,
+   "rotY": 5.288,
+   "growStart": 0.879,
+   "growEnd": 0.929
+  },
+  {
+   "asset": "bush",
+   "x": 12.022,
+   "z": -17.239,
+   "scale": 0.819,
+   "rotY": 1.688,
+   "growStart": 0.811,
+   "growEnd": 0.861
+  },
+  {
+   "asset": "bush",
+   "x": -6.474,
+   "z": -18.276,
+   "scale": 1.058,
+   "rotY": 4.123,
+   "growStart": 0.798,
+   "growEnd": 0.848
+  },
+  {
+   "asset": "bush",
+   "x": -14.118,
+   "z": 20.166,
+   "scale": 0.822,
+   "rotY": 4.689,
+   "growStart": 0.84,
+   "growEnd": 0.89
+  },
+  {
+   "asset": "bush",
+   "x": -9.73,
+   "z": -13.889,
+   "scale": 0.82,
+   "rotY": 1.652,
+   "growStart": 0.778,
+   "growEnd": 0.828
+  },
+  {
+   "asset": "bush",
+   "x": 7.609,
+   "z": -9.184,
+   "scale": 0.884,
+   "rotY": 5.315,
+   "growStart": 0.737,
+   "growEnd": 0.787
+  },
+  {
+   "asset": "bush",
+   "x": 18.615,
+   "z": 15.698,
+   "scale": 1.139,
+   "rotY": 3.334,
+   "growStart": 0.838,
+   "growEnd": 0.888
+  },
+  {
+   "asset": "bush",
+   "x": -24.397,
+   "z": 11.273,
+   "scale": 1.192,
+   "rotY": 5.108,
+   "growStart": 0.858,
+   "growEnd": 0.908
+  },
+  {
+   "asset": "bush",
+   "x": 14.192,
+   "z": -3.542,
+   "scale": 0.934,
+   "rotY": 4.91,
+   "growStart": 0.759,
+   "growEnd": 0.809
+  },
+  {
+   "asset": "bush",
+   "x": -22.67,
+   "z": -14.992,
+   "scale": 0.824,
+   "rotY": 3.162,
+   "growStart": 0.861,
+   "growEnd": 0.911
+  },
+  {
+   "asset": "bush",
+   "x": -28.385,
+   "z": -8.029,
+   "scale": 0.771,
+   "rotY": 2.682,
+   "growStart": 0.88,
+   "growEnd": 0.93
+  },
+  {
+   "asset": "bush",
+   "x": 7.926,
+   "z": 19.818,
+   "scale": 1.012,
+   "rotY": 0.502,
+   "growStart": 0.813,
+   "growEnd": 0.863
+  },
+  {
+   "asset": "bush",
+   "x": -11.596,
+   "z": 5.282,
+   "scale": 0.978,
+   "rotY": 4.094,
+   "growStart": 0.744,
+   "growEnd": 0.794
+  },
+  {
+   "asset": "bush",
+   "x": -2.27,
+   "z": -21.568,
+   "scale": 1.068,
+   "rotY": 0.342,
+   "growStart": 0.816,
+   "growEnd": 0.866
+  },
+  {
+   "asset": "bush",
+   "x": -17.803,
+   "z": -11.8,
+   "scale": 0.757,
+   "rotY": 2.208,
+   "growStart": 0.814,
+   "growEnd": 0.864
+  },
+  {
+   "asset": "bush",
+   "x": 29.19,
+   "z": -1.223,
+   "scale": 1.206,
+   "rotY": 5.465,
+   "growStart": 0.877,
+   "growEnd": 0.927
+  },
+  {
+   "asset": "bush",
+   "x": 14.927,
+   "z": -10.568,
+   "scale": 0.886,
+   "rotY": 4.517,
+   "growStart": 0.789,
+   "growEnd": 0.839
+  },
+  {
+   "asset": "bush",
+   "x": 26.166,
+   "z": 11.915,
+   "scale": 1.046,
+   "rotY": 6.179,
+   "growStart": 0.874,
+   "growEnd": 0.924
+  },
+  {
+   "asset": "bush",
+   "x": 3.597,
+   "z": 18.259,
+   "scale": 0.757,
+   "rotY": 3.442,
+   "growStart": 0.791,
+   "growEnd": 0.841
+  },
+  {
+   "asset": "bush",
+   "x": -24.562,
+   "z": -8.895,
+   "scale": 1.056,
+   "rotY": 1.933,
+   "growStart": 0.852,
+   "growEnd": 0.902
+  },
+  {
+   "asset": "bush",
+   "x": 1.922,
+   "z": -22.499,
+   "scale": 0.728,
+   "rotY": 0.327,
+   "growStart": 0.823,
+   "growEnd": 0.873
+  },
+  {
+   "asset": "bush",
+   "x": -13.767,
+   "z": 12.487,
+   "scale": 0.972,
+   "rotY": 4.351,
+   "growStart": 0.791,
+   "growEnd": 0.841
+  },
+  {
+   "asset": "bush",
+   "x": 29.334,
+   "z": -5.175,
+   "scale": 1.12,
+   "rotY": 1.137,
+   "growStart": 0.882,
+   "growEnd": 0.932
+  },
+  {
+   "asset": "bush",
+   "x": 5.797,
+   "z": 27.618,
+   "scale": 1.215,
+   "rotY": 2.37,
+   "growStart": 0.869,
+   "growEnd": 0.919
+  },
+  {
+   "asset": "bush",
+   "x": 2.788,
+   "z": 10.636,
+   "scale": 1.279,
+   "rotY": 0.742,
+   "growStart": 0.729,
+   "growEnd": 0.779
+  },
+  {
+   "asset": "bush",
+   "x": 1.744,
+   "z": 20.82,
+   "scale": 1.202,
+   "rotY": 5.707,
+   "growStart": 0.81,
+   "growEnd": 0.86
+  },
+  {
+   "asset": "bush",
+   "x": -14.517,
+   "z": -26.693,
+   "scale": 1.194,
+   "rotY": 5.082,
+   "growStart": 0.887,
+   "growEnd": 0.937
+  },
+  {
+   "asset": "bush",
+   "x": -3.092,
+   "z": 20.514,
+   "scale": 0.917,
+   "rotY": 4.482,
+   "growStart": 0.809,
+   "growEnd": 0.859
+  },
+  {
+   "asset": "bush",
+   "x": -19.617,
+   "z": 2.974,
+   "scale": 1.048,
+   "rotY": 2.667,
+   "growStart": 0.801,
+   "growEnd": 0.851
+  },
+  {
+   "asset": "bush",
+   "x": 22.915,
+   "z": 14.41,
+   "scale": 1.296,
+   "rotY": 1.825,
+   "growStart": 0.86,
+   "growEnd": 0.91
+  },
+  {
+   "asset": "bush",
+   "x": 20.52,
+   "z": 21.191,
+   "scale": 0.948,
+   "rotY": 5.673,
+   "growStart": 0.88,
+   "growEnd": 0.93
+  },
+  {
+   "asset": "bush",
+   "x": 16.52,
+   "z": -0.666,
+   "scale": 0.873,
+   "rotY": 0.959,
+   "growStart": 0.774,
+   "growEnd": 0.824
+  },
+  {
+   "asset": "bush",
+   "x": 11.377,
+   "z": 8.391,
+   "scale": 0.886,
+   "rotY": 4.771,
+   "growStart": 0.755,
+   "growEnd": 0.805
+  },
+  {
+   "asset": "bush",
+   "x": -20.052,
+   "z": 15.935,
+   "scale": 1.216,
+   "rotY": 0.719,
+   "growStart": 0.848,
+   "growEnd": 0.898
+  },
+  {
+   "asset": "bush",
+   "x": 9.983,
+   "z": 0.235,
+   "scale": 1.073,
+   "rotY": 3.564,
+   "growStart": 0.721,
+   "growEnd": 0.771
+  },
+  {
+   "asset": "bush",
+   "x": -9.223,
+   "z": -1.327,
+   "scale": 1.101,
+   "rotY": 4.216,
+   "growStart": 0.716,
+   "growEnd": 0.766
+  },
+  {
+   "asset": "bush",
+   "x": 2.675,
+   "z": -15.3,
+   "scale": 1.276,
+   "rotY": 2.177,
+   "growStart": 0.766,
+   "growEnd": 0.816
+  },
+  {
+   "asset": "bush",
+   "x": 18.196,
+   "z": 23.407,
+   "scale": 0.88,
+   "rotY": 3.652,
+   "growStart": 0.881,
+   "growEnd": 0.931
+  },
+  {
+   "asset": "bush",
+   "x": 11.308,
+   "z": 14.879,
+   "scale": 0.958,
+   "rotY": 2.977,
+   "growStart": 0.792,
+   "growEnd": 0.842
+  },
+  {
+   "asset": "bush",
+   "x": 1.17,
+   "z": 17.224,
+   "scale": 0.742,
+   "rotY": 0.931,
+   "growStart": 0.78,
+   "growEnd": 0.83
+  },
+  {
+   "asset": "bush",
+   "x": -16.039,
+   "z": 23.448,
+   "scale": 1.261,
+   "rotY": 0.429,
+   "growStart": 0.871,
+   "growEnd": 0.921
+  },
+  {
+   "asset": "bush",
+   "x": -10.398,
+   "z": -20.062,
+   "scale": 1.054,
+   "rotY": 4.741,
+   "growStart": 0.824,
+   "growEnd": 0.874
+  },
+  {
+   "asset": "bush",
+   "x": -9.182,
+   "z": 27.546,
+   "scale": 0.707,
+   "rotY": 1.4,
+   "growStart": 0.876,
+   "growEnd": 0.926
+  },
+  {
+   "asset": "bush",
+   "x": 14.669,
+   "z": -1.998,
+   "scale": 0.926,
+   "rotY": 3.184,
+   "growStart": 0.76,
+   "growEnd": 0.81
+  },
+  {
+   "asset": "bush",
+   "x": -8.672,
+   "z": -16.028,
+   "scale": 0.905,
+   "rotY": 4.078,
+   "growStart": 0.788,
+   "growEnd": 0.838
+  },
+  {
+   "asset": "bush",
+   "x": -26.282,
+   "z": -2.323,
+   "scale": 0.836,
+   "rotY": 0.16,
+   "growStart": 0.854,
+   "growEnd": 0.904
+  },
+  {
+   "asset": "bush",
+   "x": 9.74,
+   "z": 11.995,
+   "scale": 0.701,
+   "rotY": 2.171,
+   "growStart": 0.766,
+   "growEnd": 0.816
+  },
+  {
+   "asset": "bush",
+   "x": -22.351,
+   "z": -1.537,
+   "scale": 0.917,
+   "rotY": 5.96,
+   "growStart": 0.822,
+   "growEnd": 0.872
+  },
+  {
+   "asset": "bush",
+   "x": -7.033,
+   "z": -27.274,
+   "scale": 0.727,
+   "rotY": 3.33,
+   "growStart": 0.869,
+   "growEnd": 0.919
+  },
+  {
+   "asset": "bush",
+   "x": 24.234,
+   "z": 12.639,
+   "scale": 1.047,
+   "rotY": 4.394,
+   "growStart": 0.862,
+   "growEnd": 0.912
+  },
+  {
+   "asset": "bush",
+   "x": -15.861,
+   "z": -12.922,
+   "scale": 1.083,
+   "rotY": 0.051,
+   "growStart": 0.806,
+   "growEnd": 0.856
+  },
+  {
+   "asset": "bush",
+   "x": 10.287,
+   "z": 22.385,
+   "scale": 1.079,
+   "rotY": 2.026,
+   "growStart": 0.84,
+   "growEnd": 0.89
+  },
+  {
+   "asset": "bush",
+   "x": 9.439,
+   "z": -16.19,
+   "scale": 1.164,
+   "rotY": 1.183,
+   "growStart": 0.792,
+   "growEnd": 0.842
+  },
+  {
+   "asset": "bush",
+   "x": -20.564,
+   "z": -3.575,
+   "scale": 1.13,
+   "rotY": 3.93,
+   "growStart": 0.81,
+   "growEnd": 0.86
+  },
+  {
+   "asset": "bush",
+   "x": -22.204,
+   "z": -9.279,
+   "scale": 1.091,
+   "rotY": 1.105,
+   "growStart": 0.836,
+   "growEnd": 0.886
+  },
+  {
+   "asset": "bush",
+   "x": -12.115,
+   "z": -8.739,
+   "scale": 1.102,
+   "rotY": 4.63,
+   "growStart": 0.761,
+   "growEnd": 0.811
+  },
+  {
+   "asset": "bush",
+   "x": -10.466,
+   "z": -15.404,
+   "scale": 0.994,
+   "rotY": 2.139,
+   "growStart": 0.791,
+   "growEnd": 0.841
+  },
+  {
+   "asset": "rock",
+   "x": -3.075,
+   "z": 11.991,
+   "scale": 1.834,
+   "rotY": 1.142,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -22.1,
+   "z": 14.142,
+   "scale": 1.342,
+   "rotY": 0.565,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -1.566,
+   "z": -25.123,
+   "scale": 1.079,
+   "rotY": 1.323,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -11.396,
+   "z": -21.867,
+   "scale": 2.077,
+   "rotY": 2.772,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -23.322,
+   "z": -2.712,
+   "scale": 1.387,
+   "rotY": 5.41,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": 7.413,
+   "z": -11.238,
+   "scale": 1.955,
+   "rotY": 5.8,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -28.811,
+   "z": 6.158,
+   "scale": 2.197,
+   "rotY": 0.099,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": 28.984,
+   "z": -0.365,
+   "scale": 2.81,
+   "rotY": 5.387,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -3.364,
+   "z": -20.696,
+   "scale": 2.198,
+   "rotY": 3.36,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": 1.926,
+   "z": 24.023,
+   "scale": 1.796,
+   "rotY": 3.03,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -6.507,
+   "z": 1.964,
+   "scale": 2.492,
+   "rotY": 3.224,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -12.111,
+   "z": 23.72,
+   "scale": 1.187,
+   "rotY": 0.366,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -14.971,
+   "z": -21.971,
+   "scale": 1.078,
+   "rotY": 1.58,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  },
+  {
+   "asset": "rock",
+   "x": -5.577,
+   "z": 24.415,
+   "scale": 1.609,
+   "rotY": 5.607,
+   "growStart": 0.6,
+   "growEnd": 0.6
+  }
+ ]
+}
