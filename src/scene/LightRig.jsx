@@ -7,6 +7,7 @@ import { findKeyframeBracket, smootherstep } from './growth.js';
 export function LightRig({ keyframes }) {
   const { scene } = useThree();
   const ambientRef = useRef(null);
+  const hemiRef = useRef(null);
   const sunRef = useRef(null);
   const rimRef = useRef(null);
   const undergroundFillRef = useRef(null);
@@ -42,10 +43,16 @@ export function LightRig({ keyframes }) {
       sunRef.current.color.copy(tmpSunColor);
     }
 
+    // Studio hemisphere bounce light above ground so low-poly shadows stay lush & vibrant
+    if (hemiRef.current) {
+      const aboveGround = smootherstep(0.32, 0.56, p);
+      hemiRef.current.intensity = 0.06 + 0.52 * aboveGround;
+    }
+
     // Subtle rim light above ground to prevent flat/plasticky shading
     if (rimRef.current) {
       const aboveGround = smootherstep(0.32, 0.55, p);
-      rimRef.current.intensity = 0.25 + 0.45 * aboveGround;
+      rimRef.current.intensity = 0.25 + 0.5 * aboveGround;
     }
 
     // Gentle warm pocket fill light underground so the soil cutaway & seed crack read clearly
@@ -90,6 +97,10 @@ export function LightRig({ keyframes }) {
   return (
     <>
       <ambientLight ref={ambientRef} intensity={0.15} color="#fff5e8" />
+      <hemisphereLight
+        ref={hemiRef}
+        args={['#d4eeff', '#2b4a26', 0.06]}
+      />
       <directionalLight
         ref={sunRef}
         position={[12, 18, 9]}

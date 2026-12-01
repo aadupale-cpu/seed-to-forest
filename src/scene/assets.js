@@ -54,12 +54,37 @@ export function getSharedPlantMaterial() {
   if (!sharedPlantMaterial) {
     sharedPlantMaterial = new THREE.MeshStandardMaterial({
       vertexColors: true,
-      roughness: 0.85,
-      metalness: 0.0,
+      flatShading: true,
+      roughness: 0.78,
+      metalness: 0.03,
       side: THREE.DoubleSide,
     });
   }
   return sharedPlantMaterial;
+}
+
+const flatMaterialCache = new Map();
+
+/**
+ * Cached crisp flat-shaded low-poly material for procedural animals, cottages, and villagers.
+ */
+export function getFlatMaterial(color, opts = {}) {
+  const key = `${color}|${opts.roughness ?? 0.8}|${opts.emissive ?? ''}|${opts.emissiveIntensity ?? 0}|${opts.side ?? 0}`;
+  if (!flatMaterialCache.has(key)) {
+    flatMaterialCache.set(
+      key,
+      new THREE.MeshStandardMaterial({
+        color,
+        flatShading: true,
+        roughness: opts.roughness ?? 0.8,
+        metalness: opts.metalness ?? 0.04,
+        emissive: opts.emissive ? new THREE.Color(opts.emissive) : new THREE.Color('#000000'),
+        emissiveIntensity: opts.emissiveIntensity ?? 0,
+        side: opts.side ?? THREE.FrontSide,
+      })
+    );
+  }
+  return flatMaterialCache.get(key);
 }
 
 /**
@@ -68,8 +93,9 @@ export function getSharedPlantMaterial() {
 export function createHeroSwayMaterial() {
   const mat = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.84,
-    metalness: 0.0,
+    flatShading: true,
+    roughness: 0.76,
+    metalness: 0.03,
     side: THREE.DoubleSide,
   });
 

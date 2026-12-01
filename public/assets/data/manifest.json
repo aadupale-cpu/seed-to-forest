@@ -5,145 +5,145 @@
   {
    "name": "seed_half_a",
    "file": "models/seed_half_a.glb",
-   "triangles": 264,
+   "triangles": 416,
    "size_m": {
-    "x": 0.04,
-    "y": 0.024,
-    "z": 0.011
+    "x": 0.042,
+    "y": 0.025,
+    "z": 0.013
    },
-   "bytes": 6800
+   "bytes": 45820
   },
   {
    "name": "seed_half_b",
    "file": "models/seed_half_b.glb",
-   "triangles": 264,
+   "triangles": 416,
    "size_m": {
-    "x": 0.04,
-    "y": 0.024,
-    "z": 0.011
+    "x": 0.042,
+    "y": 0.025,
+    "z": 0.013
    },
-   "bytes": 6804
+   "bytes": 45820
   },
   {
    "name": "seed_whole",
    "file": "models/seed_whole.glb",
-   "triangles": 528,
+   "triangles": 832,
    "size_m": {
-    "x": 0.04,
-    "y": 0.024,
-    "z": 0.022
+    "x": 0.042,
+    "y": 0.025,
+    "z": 0.023
    },
-   "bytes": 12680
+   "bytes": 90744
   },
   {
    "name": "roots",
    "file": "models/roots.glb",
-   "triangles": 328,
+   "triangles": 856,
    "size_m": {
-    "x": 0.476,
-    "y": 0.521,
-    "z": 0.412
+    "x": 0.561,
+    "y": 0.563,
+    "z": 0.503
    },
-   "bytes": 7776
+   "bytes": 93320
   },
   {
    "name": "seedling",
    "file": "models/seedling.glb",
-   "triangles": 160,
+   "triangles": 472,
    "size_m": {
-    "x": 0.088,
+    "x": 0.102,
     "y": 0.164,
-    "z": 0.045
+    "z": 0.05
    },
-   "bytes": 4108
+   "bytes": 51856
   },
   {
    "name": "plant",
    "file": "models/plant.glb",
-   "triangles": 560,
+   "triangles": 1644,
    "size_m": {
-    "x": 0.361,
-    "y": 0.765,
-    "z": 0.351
+    "x": 0.43,
+    "y": 0.801,
+    "z": 0.424
    },
-   "bytes": 11744
+   "bytes": 178428
   },
   {
    "name": "kangkong",
    "file": "models/kangkong.glb",
-   "triangles": 1872,
+   "triangles": 2976,
    "size_m": {
-    "x": 0.613,
-    "y": 0.674,
-    "z": 0.718
+    "x": 0.739,
+    "y": 0.684,
+    "z": 0.698
    },
-   "bytes": 37440
+   "bytes": 322292
   },
   {
    "name": "grass_tuft",
    "file": "models/grass_tuft.glb",
-   "triangles": 176,
+   "triangles": 600,
    "size_m": {
-    "x": 0.295,
-    "y": 0.189,
-    "z": 0.378
+    "x": 0.473,
+    "y": 0.237,
+    "z": 0.488
    },
-   "bytes": 4812
+   "bytes": 65684
   },
   {
    "name": "rock",
    "file": "models/rock.glb",
    "triangles": 80,
    "size_m": {
-    "x": 0.261,
-    "y": 0.137,
-    "z": 0.248
+    "x": 0.3,
+    "y": 0.175,
+    "z": 0.28
    },
-   "bytes": 2580
+   "bytes": 9500
   },
   {
    "name": "bush",
    "file": "models/bush.glb",
-   "triangles": 1280,
+   "triangles": 960,
    "size_m": {
-    "x": 1.394,
-    "y": 0.82,
-    "z": 1.252
+    "x": 1.534,
+    "y": 0.879,
+    "z": 1.359
    },
-   "bytes": 26684
+   "bytes": 104548
   },
   {
    "name": "tree_young",
    "file": "models/tree_young.glb",
-   "triangles": 1016,
+   "triangles": 516,
    "size_m": {
-    "x": 1.335,
-    "y": 1.918,
-    "z": 1.201
+    "x": 1.372,
+    "y": 2.104,
+    "z": 1.159
    },
-   "bytes": 21408
+   "bytes": 56608
   },
   {
    "name": "tree_broadleaf",
    "file": "models/tree_broadleaf.glb",
-   "triangles": 2500,
+   "triangles": 2012,
    "size_m": {
-    "x": 4.575,
-    "y": 6.157,
-    "z": 4.918
+    "x": 4.907,
+    "y": 6.646,
+    "z": 5.339
    },
-   "bytes": 51376
+   "bytes": 218180
   },
   {
    "name": "tree_pine",
    "file": "models/tree_pine.glb",
-   "triangles": 264,
+   "triangles": 704,
    "size_m": {
-    "x": 3.348,
-    "y": 7.752,
-    "z": 3.297
+    "x": 3.646,
+    "y": 7.984,
+    "z": 3.615
    },
-   "bytes": 6444
+   "bytes": 76908
   }
  ],
  "textures": [
@@ -160,7 +160,7 @@
  "stages": [
   {
    "id": "soil",
-   "from": 0.0,
+   "from": 0,
    "to": 0.15,
    "title": "It starts underground."
   },
@@ -191,13 +191,13 @@
   {
    "id": "forest",
    "from": 0.8,
-   "to": 1.0,
+   "to": 1,
    "title": "I grow things. Let's build yours."
   }
  ],
  "camera_keyframes": [
   {
-   "p": 0.0,
+   "p": 0,
    "pos": [
     0,
     -0.6,
@@ -205,7 +205,7 @@
    ],
    "look": [
     0,
-    -1.0,
+    -1,
     0
    ]
   },
@@ -266,7 +266,7 @@
    "pos": [
     2.5,
     1.8,
-    5.0
+    5
    ],
    "look": [
     0,
@@ -275,7 +275,7 @@
    ]
   },
   {
-   "p": 1.0,
+   "p": 1,
    "pos": [
     14,
     12,
@@ -312,9 +312,9 @@
  },
  "light_keyframes": [
   {
-   "p": 0.0,
+   "p": 0,
    "ambient": 0.15,
-   "sun": 0.0,
+   "sun": 0,
    "sun_color": "#ffd9a0",
    "fog": "#1a120d"
   },
@@ -340,7 +340,7 @@
    "fog": "#cfe3d2"
   },
   {
-   "p": 1.0,
+   "p": 1,
    "ambient": 0.6,
    "sun": 1.4,
    "sun_color": "#fff4dc",

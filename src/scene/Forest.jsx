@@ -12,6 +12,12 @@ import {
 } from './assets.js';
 import { growth, mulberry32, smootherstep } from './growth.js';
 import { scrollStore } from '../scroll/useScrollProgress.js';
+import { ForestWildlife } from './Animals.jsx';
+import {
+  ForestVillage,
+  VILLAGE_CENTER,
+  VILLAGE_CLEAR_RADIUS,
+} from './Village.jsx';
 
 const AIR_MOTE_COUNT = 200;
 
@@ -275,9 +281,16 @@ export default function Forest({ lowPerf = false }) {
     if (!layout?.instances) return map;
 
     for (const item of layout.instances) {
-      if (map[item.asset]) {
-        map[item.asset].push(item);
-      }
+      if (!map[item.asset]) continue;
+      // Keep the village glade and deer meadow clearing open so trees never intersect cottages
+      const distVillage = Math.hypot(
+        item.x - VILLAGE_CENTER[0],
+        item.z - VILLAGE_CENTER[2]
+      );
+      if (distVillage < VILLAGE_CLEAR_RADIUS) continue;
+      const distDeerGlade = Math.hypot(item.x + 4.6, item.z - 5.2);
+      if (item.asset.startsWith('tree_') && distDeerGlade < 3.4) continue;
+      map[item.asset].push(item);
     }
 
     // Performance budget: trim outer instances on mobile / degraded frames (JSON untouched)
@@ -312,6 +325,8 @@ export default function Forest({ lowPerf = false }) {
         instances={grouped.rock}
         staticFull
       />
+      <ForestVillage />
+      <ForestWildlife lowPerf={lowPerf} />
       <ForestMotes />
       <GodRays />
     </group>
